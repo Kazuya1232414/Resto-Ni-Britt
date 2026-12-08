@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script src="site.js"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Checkout | Britt's Resto</title>
+<link rel="icon" href="assets/logo/britts-logo-icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* Same brand tokens as index.html */
+:root {
+  --red: #e1251b;
+  --red-dark: #a8140c;
+  --black: #000000;
+  --white: #ffffff;
+  --paper: #f2f2ef;
+  --grey: #5c5c5c;
+  --display: 'Anton', Impact, sans-serif;
+  --body: 'Archivo', system-ui, sans-serif;
+  --grid: linear-gradient(rgba(255,255,255,.28) 1px, transparent 1px) 0 0 / 56px 56px,
+          linear-gradient(90deg, rgba(255,255,255,.28) 1px, transparent 1px) 0 0 / 56px 56px;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: var(--paper); color: var(--black); font: 400 1rem/1.55 var(--body); }
+h1, h2, h3 { font-family: var(--display); font-weight: 400; text-transform: uppercase; line-height: .92; }
+a { color: inherit; }
+img { display: block; max-width: 100%; }
+[hidden] { display: none !important; }
+:focus-visible { outline: 3px solid var(--red); outline-offset: 3px; }
+.wrap { width: min(1180px, 100% - 32px); margin-inline: auto; }
+.btn { display: inline-block; font: 700 1rem var(--body); padding: 1em 1.6em; border: 2px solid var(--black); background: var(--black); color: var(--white); cursor: pointer; text-decoration: none; border-radius: 999px; text-align: center; }
+.btn:hover { background: var(--red); border-color: var(--red); }
+.btn.line { background: transparent; color: var(--black); }
+.btn.line:hover { background: var(--black); color: var(--white); }
+
+/* Header */
+.top { background: var(--white); border-bottom: 2px solid var(--black); position: sticky; top: 0; z-index: 10; }
+.top .wrap { display: flex; justify-content: space-between; align-items: center; height: 64px; gap: 16px; }
+.logo { text-decoration: none; display: flex; align-items: baseline; gap: 6px; font-family: var(--display); text-transform: uppercase; line-height: 1; }
+.logo b { font-weight: 400; font-size: 2rem; }
+.logo b i { font-style: normal; color: var(--red); }
+.logo span { font-size: 1rem; color: var(--red); letter-spacing: .08em; }
+.back { font-weight: 700; text-decoration: none; border: 2px solid var(--black); border-radius: 999px; padding: .4em 1em; }
+.back:hover { background: var(--black); color: var(--white); }
+
+/* Title band */
+.band { background: var(--red); background-image: var(--grid); color: var(--white); padding: 40px 0 34px; border-bottom: 2px solid var(--black); }
+.band h1 { font-size: clamp(4rem, 13vw, 10rem); }
+.band p { font-weight: 500; margin-top: 10px; max-width: 52ch; }
+
+/* Layout */
+.layout { display: grid; grid-template-columns: 1.25fr .85fr; gap: 28px; align-items: start; padding: 40px 0 80px; }
+.layout > * { min-width: 0; }
+.step { background: var(--white); border: 2px solid var(--black); border-radius: 6px; padding: 26px; }
+.step + .step { margin-top: 16px; }
+.step h2 { font-size: 2rem; display: flex; align-items: center; gap: 12px; margin-bottom: 18px; }
+.step h2 span { font-size: 1.1rem; width: 36px; height: 36px; border-radius: 50%; background: var(--red); color: var(--white); display: grid; place-items: center; flex-shrink: 0; }
+
+/* Option tiles (radio cards) */
+.choices { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+.choices.four { grid-template-columns: repeat(4, 1fr); }
+.choice { position: relative; }
+.choice input { position: absolute; opacity: 0; inset: 0; cursor: pointer; }
+.choice label { display: block; border: 2px solid var(--black); border-radius: 6px; padding: 14px; cursor: pointer; height: 100%; transition: background .15s, color .15s; }
+.choice label b { display: block; font-family: var(--display); font-weight: 400; text-transform: uppercase; font-size: 1.35rem; line-height: 1.05; }
+.choice label small { color: var(--grey); }
+.choice input:checked + label { background: var(--black); color: var(--white); }
+.choice input:checked + label small { color: #cfcfcf; }
+.choice input:focus-visible + label { outline: 3px solid var(--red); outline-offset: 3px; }
+
+.fields { display: grid; gap: 14px; margin-top: 18px; }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.field { display: grid; gap: 6px; }
+.field > label { font-weight: 700; font-size: .9rem; }
+.field input, .field select, .field textarea { font: 400 1rem var(--body); padding: .8em .9em; border: 2px solid var(--black); border-radius: 6px; background: var(--white); width: 100%; color: var(--black); }
+.field textarea { min-height: 80px; resize: vertical; }
+.field .hint { font-size: .85rem; color: var(--grey); }
+.field .err { font-size: .85rem; color: var(--red-dark); font-weight: 700; min-height: 0; }
+.field.bad input, .field.bad select, .field.bad textarea { border-color: var(--red); background: #fff5f4; }
+.pay-note { margin-top: 14px; padding: 12px 14px; background: var(--paper); border-radius: 6px; font-size: .92rem; }
+
+.step h2 em { font-style: normal; }
+.bilao-box { margin-top: 14px; padding: 12px 14px; background: #fff5f4; border: 2px solid var(--red); border-radius: 6px; font-size: .92rem; }
+.items .mods { font-size: .82rem; color: #ffd2cf; margin-top: 2px; overflow-wrap: anywhere; }
+.totals .down { color: #ffd2cf; font-weight: 700; border-top: 1px dashed #555; padding-top: 8px; margin-top: 4px; }
+.totals .bal { color: #bdbdbd; }
+.totals .down.paid { color: #7ee08a; }
+
+/* Order summary */
+.summary { background: var(--black); color: var(--white); border-radius: 6px; padding: 26px; position: sticky; top: 84px; }
+.summary h2 { font-size: 2.4rem; margin-bottom: 14px; }
+.items { list-style: none; border-top: 1px solid #444; }
+.items li { display: grid; grid-template-columns: 52px 1fr auto; gap: 12px; align-items: center; padding: 12px 0; border-bottom: 1px solid #333; }
+.items .thumb { width: 52px; height: 52px; border-radius: 6px; object-fit: cover; background: #222; }
+.items .thumb[hidden] { display: none !important; }
+.items .thumb.none { display: grid; place-items: center; font-family: var(--display); color: var(--red); font-size: 1.3rem; }
+.items .name { font-weight: 700; line-height: 1.25; }
+.items .each { font-size: .85rem; color: #bdbdbd; }
+.qty { display: inline-flex; align-items: center; gap: 6px; margin-top: 6px; }
+.qty button { width: 28px; height: 28px; border-radius: 50%; border: 2px solid var(--white); background: none; color: var(--white); font: 700 1rem var(--body); cursor: pointer; line-height: 1; }
+.qty button:hover { background: var(--white); color: var(--black); }
+.qty output { min-width: 1.5em; text-align: center; font-weight: 700; }
+.items .line { font-family: var(--display); font-size: 1.3rem; text-align: right; }
+.opt { display: flex; gap: 8px; align-items: center; margin: 14px 0 6px; font-weight: 500; }
+.promo { display: flex; gap: 8px; margin: 12px 0 4px; }
+.promo input { flex: 1; min-width: 0; font: 400 .95rem var(--body); padding: .6em .8em; border-radius: 6px; border: 2px solid var(--white); background: #111; color: var(--white); text-transform: uppercase; }
+.promo button { font: 700 .9rem var(--body); border: 2px solid var(--white); background: var(--white); color: var(--black); border-radius: 999px; padding: 0 1em; cursor: pointer; }
+.promo-msg { font-size: .85rem; min-height: 1.3em; color: #ffd2cf; }
+.totals { margin-top: 12px; border-top: 1px solid #444; padding-top: 12px; display: grid; gap: 6px; font-variant-numeric: tabular-nums; }
+.totals div { display: flex; justify-content: space-between; }
+.totals .disc { color: #7ee08a; font-weight: 700; }
+.totals .disc button { font: 500 .8rem var(--body); background: none; border: 0; color: #bbb; text-decoration: underline; cursor: pointer; padding: 0 0 0 4px; }
+.totals .grand { font-family: var(--display); font-size: 2.2rem; text-transform: uppercase; margin-top: 6px; }
+.summary .btn { width: 100%; margin-top: 16px; background: var(--red); border-color: var(--red); font-size: 1.05rem; }
+.summary .btn:hover { background: var(--white); color: var(--black); border-color: var(--white); }
+.summary .fine { font-size: .82rem; color: #bdbdbd; margin-top: 12px; }
+.form-err { color: #ffd2cf; font-weight: 700; margin-top: 10px; min-height: 1.3em; }
+
+/* Empty state */
+.empty { text-align: center; padding: 80px 0 100px; }
+.empty h2 { font-size: clamp(3rem, 8vw, 5rem); margin-bottom: 14px; }
+.empty p { color: var(--grey); margin-bottom: 24px; }
+
+/* Confirmation */
+.done { padding: 50px 0 90px; }
+.done-head { display: grid; grid-template-columns: 1fr auto; gap: 20px; align-items: end; margin-bottom: 30px; }
+.done-head h2 { font-size: clamp(3.4rem, 10vw, 7.5rem); }
+.done-head .no { font-family: var(--display); font-size: 1.6rem; text-align: right; }
+.done-head .no small { display: block; font-family: var(--body); font-size: .85rem; color: var(--grey); text-transform: none; }
+.track { display: grid; grid-template-columns: repeat(4, 1fr); border: 2px solid var(--black); border-radius: 6px; overflow: hidden; background: var(--white); }
+.track li { list-style: none; padding: 18px; position: relative; border-left: 2px solid var(--black); color: var(--grey); transition: background .4s, color .4s; }
+.track li:first-child { border-left: 0; }
+.track li b { display: block; font-family: var(--display); font-weight: 400; text-transform: uppercase; font-size: 1.4rem; color: inherit; }
+.track li.on { background: var(--red); color: var(--white); }
+.track li.now::after { content: ''; position: absolute; right: 14px; top: 18px; width: 10px; height: 10px; border-radius: 50%; background: var(--white); animation: blink 1s infinite; }
+@keyframes blink { 50% { opacity: .2; } }
+.done-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 16px; }
+.done-grid .step dl div { display: grid; grid-template-columns: 8em 1fr; gap: 10px; padding: 8px 0; border-bottom: 1px solid #ddd; }
+.done-grid .step dt { font-weight: 700; }
+.done-grid ul { list-style: none; }
+.done-grid ul li { display: flex; justify-content: space-between; gap: 12px; padding: 8px 0; border-bottom: 1px solid #ddd; }
+.done-grid .tot { display: flex; justify-content: space-between; font-family: var(--display); font-size: 1.8rem; margin-top: 10px; text-transform: uppercase; }
+.done .actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 24px; }
+.demo { color: var(--grey); font-size: .85rem; margin-top: 18px; }
+
+@media (max-width: 900px) {
+  .layout, .done-grid { grid-template-columns: 1fr; }
+  .summary { position: static; }
+  .choices.four { grid-template-columns: repeat(2, 1fr); }
+  .track { grid-template-columns: 1fr 1fr; }
+  .track li:nth-child(3) { border-left: 0; }
+  .track li:nth-child(n+3) { border-top: 2px solid var(--black); }
+}
+@media (max-width: 560px) {
+  .two, .choices { grid-template-columns: 1fr; }
+  .step, .summary { padding: 20px; }
+  .done-head { grid-template-columns: 1fr; }
+  .done-head .no { text-align: left; }
+  .done-grid .step dl div { grid-template-columns: 1fr; gap: 0; }
+}
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+@media print { .top, .band, .actions, .track { display: none !important; } body { background: #fff; } }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="index.html" aria-label="Britt's Resto home"><b>Britt<i>'</i>s</b><span>Resto</span></a>
+    <a class="back" id="backLink" href="index.html#menu">Back to menu</a>
+  </div>
+</header>
+
+<div class="band">
+  <div class="wrap">
+    <h1 id="pageTitle">Checkout</h1>
+    <p id="pageSub">Check your order, tell us how to get it to you, and choose how to pay.</p>
+  </div>
+</div>
+
+<!-- Empty tray -->
+<section class="empty wrap" id="emptyView" hidden>
+  <h2>Your tray is empty</h2>
+  <p>Add dishes from the menu, then choose Checkout.</p>
+  <a class="btn" href="index.html#menu">Go to the menu</a>
+</section>
+
+<!-- Checkout form -->
+<form class="wrap layout" id="checkout" novalidate hidden>
+  <div>
+    <section class="step" aria-labelledby="s1">
+      <h2 id="s1"><span>1</span>How you get it</h2>
+      <div class="choices" role="radiogroup" aria-labelledby="s1">
+        <div class="choice"><input type="radio" name="mode" id="mPick" value="pickup" checked><label for="mPick"><b>Pick-up</b><small id="pickSmall">Ready in 15 minutes at Malaria Rd, Brgy. 185, Caloocan. Free.</small></label></div>
+        <div class="choice"><input type="radio" name="mode" id="mDel" value="delivery"><label for="mDel"><b>Delivery</b><small id="delSmall">30 to 45 minutes, within 3 km. ₱49 fee.</small></label></div>
+      </div>
+      <p class="bilao-box" id="bilaoNotice" hidden></p>
+      <div class="fields">
+        <div id="fBilao" hidden>
+          <div class="two">
+            <div class="field">
+              <label for="bdate">Date</label>
+              <input id="bdate" name="bdate" type="date">
+              <span class="hint" id="bdateHint"></span>
+              <span class="err" id="bdate-err"></span>
+            </div>
+            <div class="field">
+              <label for="btime">Time</label>
+              <select id="btime" name="btime"></select>
+            </div>
+          </div>
+        </div>
+        <div class="field" id="fWhen">
+          <label for="when">Pick-up time</label>
+          <select id="when" name="when"></select>
+        </div>
+        <div id="deliveryFields" hidden>
+          <div class="fields" style="margin-top:0">
+            <div class="field">
+              <label for="address">Delivery address</label>
+              <input id="address" name="address" autocomplete="street-address" placeholder="House number, street, barangay">
+              <span class="err" id="address-err"></span>
+            </div>
+            <div class="field">
+              <label for="landmark">Landmark (optional)</label>
+              <input id="landmark" name="landmark" placeholder="Near the green gate, beside the sari-sari store">
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="step" aria-labelledby="s2">
+      <h2 id="s2"><span>2</span>Your details</h2>
+      <div class="fields" style="margin-top:0">
+        <div class="two">
+          <div class="field">
+            <label for="name">Name</label>
+            <input id="name" name="name" autocomplete="name">
+            <span class="err" id="name-err"></span>
+          </div>
+          <div class="field">
+            <label for="phone">Mobile number</label>
+            <input id="phone" name="phone" type="tel" autocomplete="tel" placeholder="09XX XXX XXXX">
+            <span class="err" id="phone-err"></span>
+          </div>
+        </div>
+        <div class="field">
+          <label for="notes">Notes for the whole order (optional)</label>
+          <textarea id="notes" name="notes" placeholder="Call when you arrive, extra utensils"></textarea>
+        </div>
+      </div>
+    </section>
+
+    <section class="step" aria-labelledby="s3">
+      <h2 id="s3"><span>3</span><em id="s3t">Payment</em></h2>
+      <div class="choices four" role="radiogroup" aria-labelledby="s3">
+        <div class="choice"><input type="radio" name="pay" id="pGcash" value="GCash" checked><label for="pGcash"><b>GCash</b><small>Pay now</small></label></div>
+        <div class="choice"><input type="radio" name="pay" id="pMaya" value="Maya"><label for="pMaya"><b>Maya</b><small>Pay now</small></label></div>
+        <div class="choice" data-nobilao><input type="radio" name="pay" id="pCash" value="Cash"><label for="pCash"><b>Cash</b><small id="cashSmall">On pick-up</small></label></div>
+        <div class="choice" data-nobilao><input type="radio" name="pay" id="pCard" value="Card"><label for="pCard"><b>Card</b><small id="cardSmall">At the counter</small></label></div>
+      </div>
+      <p class="pay-note" id="payNote"></p>
+      <div class="field" id="refField" hidden style="margin-top:14px">
+        <label for="ref" id="refLabel">GCash reference number</label>
+        <input id="ref" name="ref" autocomplete="off" inputmode="text" placeholder="13-digit reference number">
+        <span class="hint" id="refHint"></span>
+        <span class="err" id="ref-err"></span>
+      </div>
+      <div class="field" id="changeField" hidden style="margin-top:14px">
+        <label for="change">Change for (optional)</label>
+        <input id="change" name="change" type="number" min="0" step="50" placeholder="1000">
+        <span class="hint">Tell the rider which bill you will pay with.</span>
+      </div>
+    </section>
+  </div>
+
+  <aside class="summary" aria-labelledby="sumTitle">
+    <h2 id="sumTitle">Your order</h2>
+    <ul class="items" id="items"></ul>
+    <label class="opt"><input type="checkbox" id="rice"> Extra cup of rice with each meal (₱15)</label>
+    <div class="promo">
+      <label for="code" class="visually-hidden" style="position:absolute;left:-9999px">Promo code</label>
+      <input id="code" placeholder="Promo code" autocomplete="off">
+      <button type="button" id="applyCode">Apply</button>
+    </div>
+    <p class="promo-msg" id="codeMsg" role="status"></p>
+    <div class="totals">
+      <div><span>Subtotal</span><span id="tSub">₱0</span></div>
+      <div id="rowDelivery" hidden><span>Delivery fee</span><span>₱49</span></div>
+      <div id="rowDisc" class="disc" hidden><span>Discount (<span id="discCode"></span>) <button type="button" id="rmCode">Remove</button></span><span id="tDisc">−₱0</span></div>
+      <div class="grand"><span>Total</span><span id="tTotal">₱0</span></div>
+      <div id="rowDown" class="down" hidden><span>Down payment now (<span id="downPct"></span>%)</span><span id="tDown">₱0</span></div>
+      <div id="rowBal" class="bal" hidden><span id="balLabel">Balance</span><span id="tBal">₱0</span></div>
+    </div>
+    <button class="btn" type="submit" id="placeBtn">Place order</button>
+    <p class="form-err" id="formErr" role="alert"></p>
+    <p class="fine" id="fine">By placing your order you agree to pick up or receive it at the time shown. To cancel, call 0917 555 2022 within 5 minutes.</p>
+  </aside>
+</form>
+
+<!-- Confirmation -->
+<section class="wrap done" id="doneView" hidden aria-live="polite">
+  <div class="done-head">
+    <h2 id="doneTitle">Salamat!</h2>
+    <div class="no"><small>Order number</small><span id="orderNo"></span></div>
+  </div>
+  <ol class="track" id="track"></ol>
+  <div class="done-grid">
+    <div class="step"><h3 style="font-size:1.8rem;margin-bottom:10px">Details</h3><dl id="doneDetails"></dl></div>
+    <div class="step"><h3 style="font-size:1.8rem;margin-bottom:10px">Items</h3><ul id="doneItems"></ul><div class="tot"><span>Total</span><span id="doneTotal"></span></div></div>
+  </div>
+  <div class="actions"><a class="btn" href="index.html">Back to the homepage</a><a class="btn line" href="index.html#menu">Order more</a><button type="button" class="btn line" onclick="window.print()">Print receipt</button></div>
+  <p class="demo">This is a demo for a school project. No real order is sent and no payment is taken.</p>
+</section>
+
+<script>
+const peso = n => '₱' + Number(n).toLocaleString();
+const RICE = 15, DELIVERY = 49;
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const lineEach = i => i.p + (i.x || 0);
+const modsOf = i => [...(i.add || []).map(a => '+ ' + (a.n || a)), i.note ? 'Note: ' + i.note : ''].filter(Boolean).join(' · ');
+/* A down payment counts as paid once a valid GCash or Maya reference number is entered. */
+const payMethod = () => document.querySelector('input[name="pay"]:checked').value;
+const refClean = () => $('ref').value.replace(/[\s-]/g, '');
+function refOk() {
+  if (!hasBilao()) return false;
+  const r = refClean();
+  return payMethod() === 'GCash' ? /^\d{13}$/.test(r) : /^[A-Za-z0-9]{8,24}$/.test(r);
+}
+const hasBilao = () => order.items.some(i => i.c === 'bilao');
+const fmtTime = m => { const h = Math.floor(m / 60); return (h % 12 || 12) + ':' + String(m % 60).padStart(2, '0') + ' ' + (h < 12 ? 'AM' : 'PM'); };
+const fmtDate = iso => { const [y, m, d] = iso.split('-').map(Number); return new Date(y, m - 1, d).toLocaleDateString('en-PH', { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' }); };
+const minBilaoDate = () => BRAND.addDays(BRAND.today(), BRAND.bilaoLeadDays);
+
+/* ---------- Read the tray sent from the homepage (in the link after #t=) ---------- */
+let order = BrittsStore.load();
+try {
+  const m = location.hash.match(/^#t=(.+)$/);
+  if (m) order = JSON.parse(decodeURIComponent(m[1]));
+} catch (e) { order = { items: [], rice: false }; }
+order.items = (order.items || []).filter(i => i && i.n && i.p > 0 && i.q > 0);
+order.items.forEach(i => { i.x = Math.max(0, +i.x || 0); i.note = String(i.note || '').slice(0, 80); });
+
+/* Keep the link in sync so "Back to menu" restores the same tray */
+function syncLink() {
+  const enc = encodeURIComponent(JSON.stringify(order));
+  history.replaceState(null, '', '#t=' + enc);
+  $('backLink').href = 'index.html#t=' + enc;
+  BrittsStore.save(order);
+}
+
+/* ---------- Pick-up / delivery times ---------- */
+function fillBilao(mode) {
+  const min = minBilaoDate(), d = $('bdate'), del = mode === 'delivery';
+  d.min = min;
+  if (!d.value || d.value < min) d.value = '';
+  d.previousElementSibling.textContent = del ? 'Delivery date' : 'Pick-up date';
+  $('btime').previousElementSibling.textContent = del ? 'Delivery time' : 'Pick-up time';
+  $('bdateHint').textContent = `Earliest date: ${fmtDate(min)}. Bilao needs ${BRAND.bilaoLeadDays} days notice.`;
+  const keep = $('btime').value, slots = [];
+  for (let m = BRAND.openHour * 60; m <= (BRAND.closeHour - 1) * 60; m += 30) slots.push(fmtTime(m));
+  $('btime').innerHTML = slots.map(x => `<option>${x}</option>`).join('');
+  if (slots.includes(keep)) $('btime').value = keep;
+}
+function applyBilao() {
+  const b = hasBilao(), del = mode() === 'delivery';
+  $('fWhen').hidden = b; $('fBilao').hidden = !b; $('bilaoNotice').hidden = !b;
+  $('s3t').textContent = b ? 'Down payment' : 'Payment';
+  $('refField').hidden = !b;
+  document.querySelectorAll('[data-nobilao]').forEach(el => { el.hidden = b; });
+  if (b) {
+    if (!['GCash', 'Maya'].includes(document.querySelector('input[name="pay"]:checked').value)) $('pGcash').checked = true;
+    $('bilaoNotice').innerHTML = `<b>Your tray has a bilao, so this order is scheduled.</b> Choose a date at least ${BRAND.bilaoLeadDays} days from today. We confirm it once the ${BRAND.bilaoDownPct}% down payment is paid. Everything in your tray will be ready on that date.`;
+    $('pickSmall').textContent = 'On the date you choose at Malaria Rd, Brgy. 185, Caloocan. Free.';
+    $('delSmall').textContent = 'On the date you choose, within 3 km. ₱49 fee.';
+    $('fine').textContent = 'By placing your order you agree to pick up or receive it on the date and time shown. To change your date, call 0917 555 2022.';
+    fillBilao(mode());
+  } else {
+    $('pickSmall').textContent = 'Ready in 15 minutes at Malaria Rd, Brgy. 185, Caloocan. Free.';
+    $('delSmall').textContent = '30 to 45 minutes, within 3 km. ₱49 fee.';
+    $('fine').textContent = 'By placing your order you agree to pick up or receive it at the time shown. To cancel, call 0917 555 2022 within 5 minutes.';
+  }
+}
+function fillTimes(mode) {
+  const sel = $('when'), now = new Date(), opts = [], today = now.getDate();
+  if (BRAND.isOpen()) opts.push(mode === 'pickup' ? 'As soon as possible (15 minutes)' : 'As soon as possible (30 to 45 minutes)');
+  const t = new Date(now); t.setMinutes(Math.ceil((t.getMinutes() + 45) / 30) * 30, 0, 0);
+  if (t.getDate() === today && t.getHours() < BRAND.openHour) t.setHours(BRAND.openHour, 0, 0, 0);
+  for (let k = 0; k < 8; k++) {
+    if (t.getDate() !== today || t.getHours() >= BRAND.closeHour) break;
+    opts.push(t.toLocaleTimeString('en-PH', { hour: 'numeric', minute: '2-digit' }));
+    t.setMinutes(t.getMinutes() + 30);
+  }
+  if (!opts.length) opts.push(`Tomorrow, when we open at ${BRAND.hourLabel(BRAND.openHour)}`);
+  sel.innerHTML = opts.map(o => `<option>${o}</option>`).join('');
+  sel.previousElementSibling.textContent = mode === 'pickup' ? 'Pick-up time' : 'Delivery time';
+}
+
+/* ---------- Summary ---------- */
+function totals() {
+  const sub = order.items.reduce((s, i) => s + lineEach(i) * i.q, 0);
+  const meals = order.items.reduce((s, i) => s + (i.m ? i.q : 0), 0);
+  const rice = order.rice ? meals * RICE : 0;
+  const del = mode() === 'delivery' ? DELIVERY : 0;
+  const d = discount(order.code, sub + rice);
+  const total = sub + rice + del - d.amt;
+  const down = hasBilao() ? Math.ceil(total * BRAND.bilaoDownPct / 100) : 0;
+  return { sub: sub + rice, meals, rice, del, disc: d.amt, discWhy: d.why, total, down, balance: total - down, paid: !!down && refOk() };
+}
+
+/* ---------- Promo codes (from the homepage promos) ---------- */
+const STUDENT_PRICE = 89, BARKADA_MIN = 699, BARKADA_OFF = 100;
+function discount(code, food) {
+  if (code === 'STUDENT89') {
+    /* Rice meals under ₱100 cost ₱89, and each one comes with a free iced tea */
+    const meals = order.items.filter(i => i.c === 'rice' && i.m && i.p < 100);
+    const count = meals.reduce((s, i) => s + i.q, 0);
+    if (!count) return { amt: 0, why: 'STUDENT89 works on rice meals under ₱100. Add one, like Pork adobo.' };
+    const mealOff = meals.reduce((s, i) => s + Math.max(0, i.p - STUDENT_PRICE) * i.q, 0);
+    const tea = order.items.find(i => i.n.toLowerCase() === 'iced tea');
+    const teaOff = tea ? Math.min(tea.q, count) * tea.p : 0;
+    const amt = mealOff + teaOff;
+    if (!amt) return { amt: 0, why: 'Add an iced tea. With STUDENT89 you get one free for each rice meal under ₱100.' };
+    const s = count > 1 ? 's' : '';
+    return { amt, why: `Student meal: ${count} rice meal${s} at ₱89${teaOff ? ', with free iced tea' : ''}.` + (teaOff ? '' : ' Add an iced tea to get it free.') + ' Show your school ID when you get your food.' };
+  }
+  if (code === 'BARKADA699') {
+    if (food < BARKADA_MIN) return { amt: 0, why: `Add ${peso(BARKADA_MIN - food)} more food to get ₱100 off with BARKADA699.` };
+    return { amt: BARKADA_OFF, why: 'Barkada deal: ₱100 off your order.' };
+  }
+  return { amt: 0, why: '' };
+}
+const CODES = ['STUDENT89', 'BARKADA699'];
+const mode = () => document.querySelector('input[name="mode"]:checked').value;
+
+function drawSummary() {
+  if (!order.items.length) { showEmpty(); return; }
+  $('items').innerHTML = order.items.map((it, k) => `
+    <li>
+      ${it.i ? `<img class="thumb" src="images/${it.i}.jpg" alt="" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span class="thumb none" hidden>${esc(it.n[0])}</span>` : `<span class="thumb none">${esc(it.n[0])}</span>`}
+      <div><div class="name">${esc(it.n)}</div>${modsOf(it) ? `<div class="mods">${esc(modsOf(it))}</div>` : ''}<div class="each">${peso(lineEach(it))} each</div>
+        <div class="qty"><button type="button" data-k="${k}" data-d="-1" aria-label="One less ${esc(it.n)}">−</button><output aria-live="polite">${it.q}</output><button type="button" data-k="${k}" data-d="1" aria-label="One more ${esc(it.n)}">+</button></div></div>
+      <div class="line">${peso(lineEach(it) * it.q)}</div>
+    </li>`).join('') + (order.rice && totals().meals ? `<li><span class="thumb none">R</span><div><div class="name">Extra rice</div><div class="each">${totals().meals} × ${peso(RICE)}</div></div><div class="line">${peso(totals().rice)}</div></li>` : '');
+  const t = totals();
+  $('tSub').textContent = peso(t.sub);
+  $('rowDelivery').hidden = !t.del;
+  $('rowDisc').hidden = !order.code;
+  $('discCode').textContent = order.code || '';
+  $('tDisc').textContent = '−' + peso(t.disc);
+  if (order.code) $('codeMsg').textContent = t.discWhy;
+  $('tTotal').textContent = peso(t.total);
+  const b = hasBilao();
+  $('rowDown').hidden = $('rowBal').hidden = !b;
+  $('rowDown').classList.toggle('paid', t.paid);
+  $('rowDown').firstElementChild.innerHTML = t.paid ? `Down payment paid (<span id="downPct">${BRAND.bilaoDownPct}</span>%)` : `Down payment now (<span id="downPct">${BRAND.bilaoDownPct}</span>%)`;
+  $('tDown').textContent = (t.paid ? '−' : '') + peso(t.down);
+  $('balLabel').textContent = mode() === 'delivery' ? 'Balance on delivery' : 'Balance on pick-up';
+  $('tBal').textContent = peso(t.balance);
+  onPay();
+  $('placeBtn').textContent = b ? (t.paid ? 'Place order' : `Pay ${peso(t.down)}, then enter reference`) : 'Place order';
+  $('rice').checked = !!order.rice;
+  syncLink();
+}
+$('items').addEventListener('click', e => {
+  const b = e.target.closest('button[data-k]'); if (!b) return;
+  const it = order.items[b.dataset.k];
+  it.q += +b.dataset.d;
+  if (it.q <= 0) order.items.splice(b.dataset.k, 1);
+  drawSummary();
+});
+$('rice').addEventListener('change', e => { order.rice = e.target.checked; drawSummary(); });
+
+/* Promo code from the homepage promos */
+$('applyCode').addEventListener('click', () => {
+  const code = $('code').value.trim().toUpperCase(), msg = $('codeMsg');
+  if (!code) { msg.textContent = 'Type a promo code first.'; return; }
+  if (!CODES.includes(code)) { msg.textContent = `"${code}" is not a valid code. Check the spelling and try again.`; return; }
+  order.code = code; /* one code per order: a new code replaces the old one */
+  $('code').value = '';
+  drawSummary();
+});
+$('rmCode').addEventListener('click', () => { delete order.code; $('codeMsg').textContent = 'Promo code removed.'; drawSummary(); });
+
+/* ---------- Delivery & payment toggles ---------- */
+function onMode() {
+  const m = mode(), del = m === 'delivery';
+  $('deliveryFields').hidden = !del;
+  $('cashSmall').textContent = del ? 'On delivery' : 'On pick-up';
+  $('cardSmall').textContent = del ? 'Rider has a card reader' : 'At the counter';
+  fillTimes(m); applyBilao(); onPay(); drawSummary();
+}
+function onPay() {
+  const p = document.querySelector('input[name="pay"]:checked').value, del = mode() === 'delivery';
+  const notes = {
+    GCash: 'After you place your order, we text a GCash payment link to your mobile number. We start cooking once it is paid.',
+    Maya: 'After you place your order, we text a Maya payment link to your mobile number. We start cooking once it is paid.',
+    Cash: del ? 'Pay the rider in cash when your food arrives.' : 'Pay at the counter when you pick up your food.',
+    Card: del ? 'Pay the rider by debit or credit card when your food arrives.' : 'Pay by debit or credit card at the counter.'
+  };
+  const t = totals();
+  $('payNote').textContent = hasBilao()
+    ? `Send ${peso(t.down)} (${BRAND.bilaoDownPct}% of ${peso(t.total)}) to ${p} number ${BRAND.payNumber} (${BRAND.payName}). Then enter the reference number from your receipt below. Your down payment is deducted from the total as soon as the reference number is valid. Pay the balance of ${peso(t.balance)} in cash or by card when you ${del ? 'receive' : 'pick up'} the order.`
+    : notes[p];
+  $('changeField').hidden = !(p === 'Cash' && del) || hasBilao();
+  $('refLabel').textContent = `${p} reference number`;
+  $('ref').placeholder = p === 'GCash' ? '13-digit reference number' : 'Reference ID from your Maya receipt';
+  const r = refClean();
+  $('refHint').textContent = t.paid ? `Reference accepted. ${peso(t.down)} is deducted from your total.` : (r ? '' : p === 'GCash' ? 'Find the 13-digit Ref No. on your GCash receipt.' : 'Find the reference ID on your Maya receipt.');
+  $('refHint').style.color = t.paid ? '#1a7f2e' : '';
+}
+document.querySelectorAll('input[name="mode"]').forEach(r => r.addEventListener('change', onMode));
+document.querySelectorAll('input[name="pay"]').forEach(r => r.addEventListener('change', onPay));
+
+/* ---------- Validation ---------- */
+function setErr(id, text) {
+  $(id + '-err').textContent = text;
+  $(id).closest('.field').classList.toggle('bad', !!text);
+  $(id).setAttribute('aria-invalid', !!text);
+  if (text) $(id).setAttribute('aria-describedby', id + '-err'); else $(id).removeAttribute('aria-describedby');
+}
+function validate() {
+  const errs = [];
+  const name = $('name').value.trim();
+  setErr('name', name ? '' : 'Enter your name so we can call it out when your order is ready.');
+  if (!name) errs.push('name');
+  const phone = $('phone').value.replace(/[\s-]/g, '');
+  const okPhone = /^(09\d{9}|\+639\d{9})$/.test(phone);
+  setErr('phone', okPhone ? '' : 'Enter an 11-digit mobile number that starts with 09.');
+  if (!okPhone) errs.push('phone');
+  if (mode() === 'delivery') {
+    const a = $('address').value.trim();
+    setErr('address', a.length >= 8 ? '' : 'Enter your house number, street, and barangay.');
+    if (a.length < 8) errs.push('address');
+  } else setErr('address', '');
+  if (hasBilao()) {
+    const v = $('bdate').value, min = minBilaoDate();
+    const msg = !v ? 'Choose a date for your bilao.' : v < min ? `Bilao needs ${BRAND.bilaoLeadDays} days notice. Choose ${fmtDate(min)} or later.` : '';
+    setErr('bdate', msg);
+    if (msg) errs.unshift('bdate');
+    const okRef = refOk();
+    setErr('ref', okRef ? '' : refClean() ? `That is not a valid ${payMethod()} reference number. ${payMethod() === 'GCash' ? 'It has 13 digits.' : 'Use the reference ID on your Maya receipt.'}` : `Pay the down payment, then enter your ${payMethod()} reference number.`);
+    if (!okRef) errs.push('ref');
+  } else { setErr('bdate', ''); setErr('ref', ''); }
+  return errs;
+}
+$('ref').addEventListener('input', () => { drawSummary(); if ($('ref').getAttribute('aria-invalid') === 'true' && refOk()) setErr('ref', ''); });
+document.querySelectorAll('input[name="pay"]').forEach(r => r.addEventListener('change', () => { if ($('ref').value) drawSummary(); }));
+['name', 'phone', 'address', 'bdate'].forEach(id => $(id).addEventListener('input', () => { if ($(id).getAttribute('aria-invalid') === 'true') validate(); }));
+
+/* ---------- Place order ---------- */
+$('checkout').addEventListener('submit', e => {
+  e.preventDefault();
+  const errs = validate();
+  if (errs.length) {
+    $('formErr').textContent = errs.length === 1 ? 'Fix the highlighted field to place your order.' : `Fix the ${errs.length} highlighted fields to place your order.`;
+    $(errs[0]).focus();
+    return;
+  }
+  $('formErr').textContent = '';
+  confirmOrder();
+});
+
+function confirmOrder() {
+  const t = totals(), m = mode(), del = m === 'delivery', b = hasBilao();
+  const pay = document.querySelector('input[name="pay"]:checked').value;
+  const no = 'BR-' + String(Date.now()).slice(-5);
+  const first = $('name').value.trim().split(' ')[0];
+
+  $('pageTitle').textContent = 'Order placed';
+  $('pageSub').textContent = b ? `Your bilao is reserved. We received the ${peso(t.down)} down payment and sent the details to ${$('phone').value.trim()} by text.` : `We sent the details to ${$('phone').value.trim()} by text.`;
+  $('doneTitle').textContent = `Salamat, ${first}!`;
+  $('orderNo').textContent = no;
+
+  const rows = [
+    ['Method', del ? 'Delivery' : 'Pick-up'],
+    [del ? 'Deliver to' : 'Pick up at', del ? $('address').value.trim() + ($('landmark').value.trim() ? ` (${$('landmark').value.trim()})` : '') : "Britt's Resto, " + BRAND.address],
+    b ? ['Date and time', `${fmtDate($('bdate').value)}, ${$('btime').value}`] : ['Time', $('when').value],
+    ['Payment', pay + (b ? `: ${peso(t.down)} down payment paid, ref ${refClean()}` : (pay === 'GCash' || pay === 'Maya' ? ': payment link sent by text' : '')) + ($('change').value && pay === 'Cash' && del ? `, change for ${peso($('change').value)}` : '')],
+    ['Name', $('name').value.trim()],
+    ['Mobile', $('phone').value.trim()]
+  ];
+  if (b) rows.push(['Balance', `${peso(t.balance)}, paid ${del ? 'on delivery' : 'on pick-up'}`]);
+  if ($('notes').value.trim()) rows.push(['Notes', $('notes').value.trim()]);
+  $('doneDetails').innerHTML = rows.map(([k, v]) => `<div><dt>${k}</dt><dd></dd></div>`).join('');
+  [...$('doneDetails').querySelectorAll('dd')].forEach((dd, i) => dd.textContent = rows[i][1]);
+
+  const lines = order.items.map(i => [`${esc(i.q + ' × ' + i.n)}${modsOf(i) ? `<br><small>${esc(modsOf(i))}</small>` : ''}`, lineEach(i) * i.q]);
+  if (t.rice) lines.push([`${t.meals} × Extra rice`, t.rice]);
+  if (t.del) lines.push(['Delivery fee', t.del]);
+  if (t.disc) lines.push([`Discount (${order.code})`, -t.disc]);
+  $('doneItems').innerHTML = lines.map(([a, b]) => `<li><span>${a}</span><span>${b < 0 ? '−' + peso(-b) : peso(b)}</span></li>`).join('');
+  $('doneTotal').textContent = peso(t.total);
+
+  const stages = b ? ['Received', 'Down payment', 'Preparing', del ? 'Delivered' : 'Picked up'] : del ? ['Received', 'Cooking', 'On the way', 'Delivered'] : ['Received', 'Cooking', 'Ready', 'Picked up'];
+  $('track').innerHTML = stages.map(s => `<li><b>${s}</b></li>`).join('');
+  const lis = [...$('track').children];
+  const show = n => lis.forEach((li, i) => { li.classList.toggle('on', i <= n); li.classList.toggle('now', i === n && n < 3); });
+  show(b ? 1 : 0);
+  /* Demo only: move the tracker forward so the presentation shows each stage */
+  if (!b) { /* a bilao is made on its date, so its tracker waits for the down payment */
+    setTimeout(() => show(1), 2500);
+    setTimeout(() => show(2), 6000);
+    setTimeout(() => show(3), 10000);
+  }
+
+  BrittsStore.clear(); /* order is placed: empty the saved tray */
+  $('checkout').hidden = true;
+  $('doneView').hidden = false;
+  history.replaceState(null, '', location.pathname);
+  $('backLink').href = 'index.html#menu';
+  window.scrollTo(0, 0);
+}
+
+function showEmpty() {
+  BrittsStore.clear();
+  $('checkout').hidden = true; $('emptyView').hidden = false;
+  $('pageSub').textContent = 'There is nothing to check out yet.';
+  history.replaceState(null, '', location.pathname);
+  $('backLink').href = 'index.html#menu';
+}
+
+/* If a new tray arrives in the link (for example, with the Back button), start over with it */
+addEventListener('hashchange', () => { if (/^#t=/.test(location.hash)) location.reload(); });
+
+/* ---------- Start ---------- */
+if (!order.items.length) showEmpty();
+else { $('checkout').hidden = false; onMode(); }
+</script>
+</body>
+</html>

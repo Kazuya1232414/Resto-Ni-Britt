@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Britt's Resto | Filipino Food & Bilao</title>
+<meta name="description" content="Britt's Resto is a home-style Filipino restaurant in Caloocan City. Big servings, fresh every morning, priced for students and families.">
+<meta property="og:type" content="restaurant.restaurant">
+<meta property="og:title" content="Britt's Resto | Filipino Food & Bilao">
+<meta property="og:description" content="Britt's Resto is a home-style Filipino restaurant in Caloocan City. Big servings, fresh every morning, priced for students and families.">
+<meta property="og:image" content="images/1537495988501-f9cd94a78f3e.jpg">
+<meta name="theme-color" content="#e1251b">
+<link rel="icon" href="assets/logo/britts-logo-icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="#home" aria-label="Britt's Resto home"><b>Britt<i>'</i>s</b><span>Resto</span></a>
+    <nav aria-label="Main">
+      <button class="nav-btn" aria-expanded="false" aria-controls="navList">Menu</button>
+      <ul id="navList">
+        <li><a href="#about">About</a></li>
+        <li><a href="full-menu.html">Full Menu</a></li>
+        <li><a href="#promos">Promos</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+        <li><a href="#book">Reserve</a></li>
+        <li><a href="#faqs">FAQs</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+    <a class="tray-btn" href="#order">Tray <b id="trayCount" aria-live="polite">0</b></a>
+  </div>
+</header>
+
+<main>
+<!-- 1. HOMEPAGE -->
+<section class="hero" id="home" aria-labelledby="heroTitle">
+  <div class="corner"><span>Caloocan City</span><span>Lutong bahay since 2022</span></div>
+  <div class="stage">
+    <h1 id="heroTitle" aria-label="Turo mo lang. Point at what you want."><span class="l1"><em>Turo mo</em></span><span class="l2"><em>lang.</em></span></h1>
+    <svg class="drip" viewBox="0 0 120 400" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M38 0h44v300c0 14-6 26-22 26s-22-12-22-26z" fill="#a8140c"/>
+      <path d="M44 0h18v296c0 10-4 18-9 20 3-6 3-12 3-20z" fill="#ff5a4e" opacity=".55"/>
+      <path class="drop" d="M60 318c16 18 30 34 30 52a30 30 0 0 1-60 0c0-18 14-34 30-52z" fill="#a8140c"/>
+    </svg>
+    <div class="frame">
+      <img src="images/1537495988501-f9cd94a78f3e.jpg" alt="Grilled pork, grilled fish, rice, and calamansi on banana leaves">
+      <span class="pill"></span>
+      <div class="tag"><strong>Inihaw platter</strong><span>₱349</span></div>
+    </div>
+  </div>
+  <div class="hero-foot">
+    <p>Home-style Filipino food, cooked fresh every morning. Point at what you want. A full meal with rice costs less than ₱150.</p>
+    <div class="actions"><a class="btn" href="full-menu.html">Explore full menu</a><a class="btn white" href="#book">Reserve a table</a></div>
+  </div>
+</section>
+
+<div class="ticker" aria-label="Britt's Resto favorites">
+  <div class="ticker-track" id="tickerTrack"></div>
+</div>
+
+<!-- 2. ABOUT US -->
+<section class="about" id="about" aria-labelledby="aboutTitle">
+  <div class="wrap">
+    <div class="about-cols">
+      <h3 id="aboutTitle">What is Britt's?</h3>
+      <p><strong>A home-style Filipino restaurant in Caloocan City.</strong> We cook the dishes you grew up with: adobo, sinigang, sisig, and crispy pata. Servings are big and prices are fair, so students, workers, and families can eat here every day.</p>
+      <p>Britt and her mother started with a six-pot carinderia in 2022. Now we have 40 seats, but the rule is the same. We buy from the market at 5:00 AM, cook in small batches, and never serve yesterday's food.</p>
+    </div>
+    <div class="about-pics">
+      <figure><img src="images/1733197013172-95597433e89e.jpg" alt="Bowls of pork adobo with boiled eggs"></figure>
+      <figure><img src="images/1489710020360-66e504159b43.jpg" alt="A group eating a boodle fight meal with their hands on banana leaves"></figure>
+    </div>
+    <div class="mv">
+      <div><h3>Mission</h3><p>Serve fresh, filling, home-style Filipino food at prices that students and working families can pay every day.</p></div>
+      <div><h3>Vision</h3><p>Be the restaurant that every barangay in Caloocan calls its own kitchen.</p></div>
+    </div>
+    <dl class="facts">
+      <div><dt>Business</dt><dd>Britt's Resto: dine-in, take-out, and delivery</dd></div>
+      <div><dt>Target market</dt><dd>Students, young workers, and families aged 16 to 45</dd></div>
+      <div><dt>Price range</dt><dd>Solo items from ₱15; bilao packages up to ₱2,499</dd></div>
+      <div><dt>Open</dt><dd>Every day, 10:00 AM to 10:00 PM</dd></div>
+    </dl>
+  </div>
+</section>
+
+<!-- TODAY'S ULAM -->
+<section class="menu featured-menu todays" id="today" aria-labelledby="todayTitle">
+  <div class="wrap">
+    <div class="menu-head">
+      <h2 id="todayTitle">Today’s ulam</h2>
+      <p id="todayDate">Freshly cooked today. Sold-out dishes are greyed out.</p>
+    </div>
+    <div class="grid featured-grid" id="todaysUlam"></div>
+  </div>
+</section>
+
+<!-- 3. PRODUCTS -->
+<section class="menu featured-menu" id="menu" aria-labelledby="menuTitle">
+  <div class="wrap">
+    <div class="menu-head">
+      <h2 id="menuTitle">Customer favorites</h2>
+      <p>A few sulit picks to get you started. Explore the full menu for all rice meals, silog, sharing plates, snacks, drinks, desserts, and bilao trays.</p>
+    </div>
+    <div class="menu-subhead"><h3>Rice Meal Favorites</h3><p>Filling meals at friendly prices.</p></div>
+    <div class="grid featured-grid" id="featuredRice"></div>
+
+    <div class="menu-subhead sweets-heading"><h3>Something Sweet</h3><p>Filipino merienda and dessert favorites.</p></div>
+    <div class="grid featured-grid" id="featuredDesserts"></div>
+
+    <div class="featured-cta">
+      <div><h3>Craving something else?</h3><p>See every ulam, silog meal, sharing platter, grill favorite, drink, dessert, and bilao option in one place.</p></div>
+      <a class="btn" href="full-menu.html">View Full Menu <span aria-hidden="true">→</span></a>
+    </div>
+  </div>
+</section>
+
+<div class="band">
+  <img src="images/1593870682262-8c9f6a9bb225.jpg" alt="Pork barbecue skewers on a charcoal grill" loading="lazy">
+  <h2>Kain na.</h2>
+</div>
+
+<!-- ADDITIONAL: PROMOTIONS -->
+<section class="promos" id="promos" aria-labelledby="promoTitle">
+  <div class="wrap">
+    <h2 id="promoTitle">Promos</h2>
+    <div class="promo-grid">
+      <article class="promo"><h3>Student meal</h3><div class="big">₱89</div><p>Any rice meal under ₱100 for ₱89, plus a free iced tea with each one. Show your school ID when you get your food.</p><code>STUDENT89</code><small>Monday to Friday, until 3:00 PM</small></article>
+      <article class="promo"><h3>Barkada deal</h3><div class="big">₱100 off</div><p>Order ₱699 or more of food for your group and get ₱100 off your total.</p><code>BARKADA699</code><small>Use the code at checkout</small></article>
+      <article class="promo"><h3>Sunday family lunch</h3><div class="big">Free halo-halo</div><p>One free halo-halo for every table of five or more that reserves before Saturday.</p><small>Until December 28, 2026</small></article>
+    </div>
+  </div>
+</section>
+
+<!-- ADDITIONAL: GALLERY -->
+<section class="gallery" id="gallery" aria-labelledby="galleryTitle">
+  <div class="wrap">
+    <h2 id="galleryTitle">Gallery</h2>
+    <div class="pics">
+      <figure class="w t"><img loading="lazy" src="images/1642616128754-7d026f979317.jpg" alt="Fried food being served from a tray"><figcaption>Lunch rush</figcaption></figure>
+      <figure><img loading="lazy" src="images/1646821195934-fb7ddb6166ab.jpg" alt="Sizzling sisig in a pan"><figcaption>Sisig</figcaption></figure>
+      <figure><img loading="lazy" src="images/1704865192176-d15656117a76.jpg" alt="Grilled meats and rice on black plates"><figcaption>Barkada night</figcaption></figure>
+      <figure class="w"><img loading="lazy" src="images/1555939594-58d7cb561ad1.jpg" alt="Grilled meat and vegetables on a table"><figcaption>From the grill</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- ADDITIONAL: TESTIMONIALS -->
+<section class="reviews" aria-labelledby="reviewTitle">
+  <div class="wrap">
+    <h2 id="reviewTitle">Regulars say</h2>
+    <div class="carousel" role="region" aria-roledescription="carousel" aria-label="Customer reviews">
+      <div class="quotes" id="quotes" tabindex="0"></div>
+      <div class="car-ctrl">
+        <button type="button" class="car-btn" id="quotePrev" aria-label="Previous reviews">←</button>
+        <div class="dots" id="quoteDots"></div>
+        <button type="button" class="car-btn" id="quotePause" aria-label="Pause automatic sliding">Pause</button>
+        <button type="button" class="car-btn" id="quoteNext" aria-label="Next reviews">→</button>
+      </div>
+    </div>
+    <p class="note">Sample reviews written for a school project.</p>
+  </div>
+</section>
+
+<!-- ADDITIONAL: RESERVATION + ONLINE ORDERING -->
+<section class="book" id="book" aria-labelledby="bookTitle">
+  <div class="wrap book-grid">
+    <div>
+      <h2 id="bookTitle">Reserve</h2>
+      <p>We hold your table for 15 minutes. For groups of 10 or more, or a private party in our function room (up to 40 guests), reserve at least one day ahead.</p>
+      <form id="bookForm">
+        <label>Name <input name="name" required autocomplete="name"></label>
+        <div class="two">
+          <label>Mobile number <input name="phone" type="tel" required autocomplete="tel" placeholder="09XX XXX XXXX"></label>
+          <label>Guests <input name="guests" type="number" min="1" max="40" value="2" required></label>
+        </div>
+        <div class="two">
+          <label>Date <input name="date" type="date" id="bDate" required></label>
+          <label>Time <select name="time"><option>11:00 AM</option><option>12:00 NN</option><option>1:00 PM</option><option>6:00 PM</option><option>7:00 PM</option></select></label>
+        </div>
+        <div><button class="btn" type="submit">Reserve table</button></div>
+        <p class="status" id="bookStatus" role="status"></p>
+      </form>
+    </div>
+    <aside class="tray" id="order" aria-labelledby="trayTitle">
+      <h3 id="trayTitle">Your tray</h3>
+      <p>Order online for pick-up, or delivery within 3 km.</p>
+      <ul id="trayList"><li class="empty">Your tray is empty. Add dishes from the menu.</li></ul>
+      <label class="rice"><input type="checkbox" id="rice"> Add an extra cup of rice to each meal (₱15)</label>
+      <div class="total"><span>Total</span><span id="trayTotal">₱0</span></div>
+      <button class="btn" id="placeOrder">Checkout</button>
+      <p class="status" id="orderStatus" role="status"></p>
+      <p class="how">Next: choose pick-up or delivery and how to pay. Pick-up is ready in 15 minutes. Delivery takes 30 to 45 minutes.</p>
+    </aside>
+  </div>
+</section>
+
+<!-- ADDITIONAL: FAQs -->
+<section class="faqs" id="faqs" aria-labelledby="faqTitle">
+  <div class="wrap faq-grid">
+    <h2 id="faqTitle">FAQs</h2>
+    <div class="faq-list">
+      <details><summary>Do I need a reservation?</summary><p>No. Most guests walk in. Reserve only for groups of 10 or more, or if you want the long table on Sunday.</p></details>
+      <details><summary>Do you deliver?</summary><p>Yes, within 3 km of Barangay 185. Order on this page or through Grab and Foodpanda. Delivery takes 30 to 45 minutes.</p></details>
+      <details><summary>What time does the food run out?</summary><p>Sisig and lechon kawali usually sell out by 1:00 PM. We cook a second batch at 4:00 PM for dinner.</p></details>
+      <details><summary>Do you have dishes without pork?</summary><p>Yes. Try chicken adobo, inihaw na pusit, fresh lumpia, or chicken barbecue. Pork dishes are marked on the menu.</p></details>
+      <details><summary>How do I pay?</summary><p>Cash, GCash, Maya, and debit or credit cards.</p></details>
+      <details><summary>Do you cater parties?</summary><p>Yes. We offer Small (5–7 pax), Medium (10–12 pax), and Large (15–20 pax) bilao trays. Please order at least 2 days before your event. We confirm bilao orders with a 50% down payment, and you choose the date at checkout.</p></details>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- 4. CONTACT US -->
+<footer class="contact" id="contact" aria-labelledby="contactTitle">
+  <div class="wrap contact-grid">
+    <div>
+      <h2 id="contactTitle">Contact</h2>
+      <dl>
+        <div><dt>Address</dt><dd>Malaria Rd, Barangay 185 Caloocan City</dd></div>
+        <div><dt>Phone</dt><dd><a href="tel:+639175552022">0917 555 2022</a></dd></div>
+        <div><dt>Email</dt><dd><a href="mailto:hello@brittsresto.ph">hello@brittsresto.ph</a></dd></div>
+        <div><dt>Hours</dt><dd>Every day, 10:00 AM to 10:00 PM</dd></div>
+      </dl>
+      <div class="social"><a href="https://www.facebook.com/Brittmichael.Orbina/">Facebook</a><a href="https://www.instagram.com/kangwooo0">Instagram</a><a href="https://www.tiktok.com/@kazuyaa1423">TikTok</a></div>
+    </div>
+    <form id="contactForm">
+      <h3>Send a message</h3>
+      <div class="two">
+        <label>Name <input name="name" required autocomplete="name"></label>
+        <label>Email <input name="email" type="email" required autocomplete="email"></label>
+      </div>
+      <label>Topic <select name="topic"><option>A question</option><option>Party trays and catering</option><option>Private event</option><option>Feedback</option></select></label>
+      <label>Message <textarea name="message" required></textarea></label>
+      <div><button class="btn" type="submit">Send message</button></div>
+      <p class="status" id="contactStatus" role="status"></p>
+    </form>
+  </div>
+  <div class="giant" aria-hidden="true">Britt's Resto</div>
+  <div class="foot"><div class="wrap"><span>© 2026 Britt's Resto. BSCS group project.</span><span>Food photos from Unsplash.</span></div></div>
+</footer>
+
+<script src="site.js"></script>
+<script src="menu-data.js"></script>
+<script>
+
+
+/* Homepage ticker: keep the landing page light and uncluttered. */
+const tickerTrack = document.getElementById('tickerTrack');
+const tickerNames = ['Lutong Bahay', 'Silog Meals', 'Filipino Desserts', 'Sharing Platters', 'Bilao for Every Celebration'];
+tickerTrack.innerHTML = [...tickerNames, ...tickerNames].map(name => `<span>${name}</span>`).join('');
+
+const categoryNames = { rice: 'Rice Meals', share: 'For Sharing', grill: 'Grill & Snacks' };
+function cardVisual(d) { return photoHtml(d); }
+function dishCard(d, k) {
+  const variantButtons = d.variants
+    ? `<div class="option-list">${d.variants.map(v => {
+        const key = `${d.n} (${v.label})`;
+        return `<button data-id="${key}"${isSoldOut(d) ? ' disabled' : ''}><span>Add ${v.label}</span><span>${peso(v.p)}</span></button>`;
+      }).join('')}</div>`
+    : `<div class="ft"><span class="price">${peso(d.p)}</span><button data-id="${d.n}"${isSoldOut(d) ? ' disabled' : ''}>${isSoldOut(d) ? 'Sold out' : 'Add'}</button></div>`;
+  const priceText = d.variants ? 'Choose serving' : '';
+  return `<article class="card${isSoldOut(d) ? ' is-sold' : ''}" style="--d:${(k % 12) * .04}s">
+    <div class="ph">${flagHtml(d)}${cardVisual(d)}</div>
+    <div class="bd"><h3>${d.n}</h3><p>${d.d || ''}</p>${priceText ? `<small class="small">${priceText}</small>` : ''}${variantButtons}</div>
+  </article>`;
+}
+function bilaoCard(item, k) {
+  const prices = item.prices.map((price, index) => {
+    const size = bilaoSizes[index];
+    return `<span><span>${size.label} <small>(${size.pax})</small></span><b>${peso(price)}</b></span>`;
+  }).join('');
+  const buttons = item.prices.map((price, index) => {
+    const size = bilaoSizes[index];
+    const key = `${item.n} Bilao – ${size.label} (${size.pax})`;
+    return `<button data-id="${key}"${isSoldOut(item) ? ' disabled' : ''}><span>Add ${size.label}</span><span>${peso(price)}</span></button>`;
+  }).join('');
+  return `<article class="card bilao-card" style="--d:${(k % 12) * .04}s">
+    <div class="ph">${cardVisual(item)}</div>
+    <div class="bd"><h3>${item.n}</h3><p>${item.d}</p><div class="bilao-prices">${prices}</div><div class="option-list">${buttons}</div></div>
+  </article>`;
+}
+function packageCard(p, k) {
+  return `<article class="card" style="--d:${(k % 4) * .04}s">
+    <div class="ph">${photoHtml(p)}<span class="flag">${p.f}</span></div>
+    <div class="bd"><h3>${p.n}</h3><p>${p.d}</p><div class="ft"><span class="price">${peso(p.p)}</span><button data-id="${p.n}"${isSoldOut(p) ? ' disabled' : ''}>${isSoldOut(p) ? 'Sold out' : 'Add'}</button></div></div>
+  </article>`;
+}
+function renderFeatured(targetId, items) {
+  document.getElementById(targetId).innerHTML = items.map((item, index) => dishCard(item, index)).join('');
+}
+const featuredRice = [
+  dishes.find(d => d.n === 'Pork adobo'),
+  dishes.find(d => d.n === 'Sizzling sisig'),
+  dishes.find(d => d.n === 'Tapsilog')
+].filter(Boolean);
+const featuredDesserts = [
+  desserts.find(d => d.n === 'Banana Cue'),
+  desserts.find(d => d.n === 'Maja Blanca'),
+  desserts.find(d => d.n === 'Mais con Yelo')
+].filter(Boolean);
+renderFeatured('featuredRice', featuredRice);
+/* Today's ulam: picked from ULAM_SCHEDULE in menu-data.js */
+const todays = todaysNames().map(n => dishes.find(d => d.n === n)).filter(Boolean);
+if (todays.length) {
+  renderFeatured('todaysUlam', todays);
+  document.getElementById('todayDate').textContent = new Intl.DateTimeFormat('en-PH', { timeZone: BRAND.tz, weekday: 'long', month: 'long', day: 'numeric' }).format(new Date()) + '. Freshly cooked today. Sold-out dishes are greyed out.';
+} else document.getElementById('today').hidden = true;
+renderFeatured('featuredDesserts', featuredDesserts);
+
+/* Tray: online ordering, add-ons and notes (logic lives in site.js) */
+initTray();
+
+/* Forms */
+document.getElementById('bDate').min = new Date().toISOString().slice(0, 10);
+document.getElementById('bookForm').addEventListener('submit', e => {
+  e.preventDefault(); const f = new FormData(e.target);
+  document.getElementById('bookStatus').textContent = `Table reserved for ${f.get('guests')} on ${f.get('date')} at ${f.get('time')}. We will text ${f.get('phone')} to confirm.`;
+  e.target.reset();
+});
+document.getElementById('contactForm').addEventListener('submit', e => {
+  e.preventDefault(); document.getElementById('contactStatus').textContent = 'Message sent. We reply within one day.'; e.target.reset();
+});
+
+/* Mobile nav */
+const navBtn = document.querySelector('.nav-btn'), navList = document.getElementById('navList');
+navBtn.addEventListener('click', () => navBtn.setAttribute('aria-expanded', navList.classList.toggle('open')));
+navList.addEventListener('click', e => { if (e.target.closest('a')) { navList.classList.remove('open'); navBtn.setAttribute('aria-expanded', false); } });
+
+/* Page-load sequence: headline rises, photo frame lands, sauce pours */
+requestAnimationFrame(() => document.body.classList.add('ready'));
+</script>
+</body>
+</html>

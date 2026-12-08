@@ -1,0 +1,36 @@
+/* Design Tokens - Auto-generated */
+/* Do not edit directly - modify tokens.json instead */
+
+/* === PRIMITIVES === */
+:root {
+  --primitive-color-primary-50: #FCE9E8;
+  --primitive-color-primary-100: #F9D3D1;
+  --primitive-color-primary-200: #F3A8A4;
+  --primitive-color-primary-300: #ED7C76;
+  --primitive-color-primary-400: #E75149;
+  --primitive-color-primary-500: #E1251B;
+  --primitive-color-primary-600: #A8140C;
+  --primitive-color-primary-700: #9E1A13;
+  --primitive-color-primary-800: #7C140F;
+  --primitive-color-primary-900: #5A0F0B;
+  --primitive-color-secondary-50: #E6E6E6;
+  --primitive-color-secondary-100: #CCCCCC;
+  --primitive-color-secondary-200: #999999;
+  --primitive-color-secondary-300: #666666;
+  --primitive-color-secondary-400: #333333;
+  --primitive-color-secondary-500: #000000;
+  --primitive-color-secondary-600: #000000;
+  --primitive-color-secondary-700: #000000;
+  --primitive-color-secondary-800: #000000;
+  --primitive-color-secondary-900: #000000;
+}
+
+/* === SEMANTIC === */
+:root {
+
+}
+
+/* === COMPONENTS === */
+:root {
+
+}
