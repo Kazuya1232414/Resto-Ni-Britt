@@ -223,13 +223,13 @@ function initTray() {
 
 /* ---------- Testimonials (sample reviews) shown as a carousel on every page that has #quotes ---------- */
 const TESTIMONIALS = [
-  { stars: 5, text: "I eat here three times a week between classes. Adobo, rice, and iced tea for ₱89, and I'm full until dinner.", name: 'Bea M.', role: 'Accountancy student' },
-  { stars: 5, text: 'The barkada deal is our payday tradition. The sisig is still sizzling when it gets to the table.', name: 'Paolo R.', role: 'Works nearby in Caloocan' },
-  { stars: 4, text: 'We reserve the long table every Sunday. The staff know our order before we sit down.', name: 'The Santos family', role: 'Regulars since 2023' },
-  { stars: 5, text: 'We ordered the Large pancit bihon bilao for my lola’s birthday. Fifteen of us ate and there was still some left to take home.', name: 'Camille D.', role: 'Birthday bilao order' },
-  { stars: 5, text: 'Delivery got to our dorm in under 40 minutes and the rice was still hot. The Budget Meal B is my go-to before exams.', name: 'Jerome T.', role: 'Engineering student' },
-  { stars: 4, text: 'The halo-halo is huge for the price. Come early if you want the sisig, because it runs out fast at lunch.', name: 'Aling Rowena', role: 'Weekend regular' },
-  { stars: 5, text: 'I booked the function room for our office Christmas lunch. Easy to order, on time, and nobody left hungry.', name: 'Marissa L.', role: 'Office admin' }
+  { stars: 5, text: "I eat here three times a week between classes. Adobo, rice, and iced tea for ₱89, and I'm full until dinner.", name: 'Caing Samantha Nicole', role: 'Engineering Student' },
+  { stars: 5, text: 'The barkada deal is our payday tradition. The sisig is still sizzling when it gets to the table.', name: 'Joshua Calonge', role: 'Senior Editor' },
+  { stars: 4, text: 'We reserve the long table every Sunday. The staff know our order before we sit down.', name: 'The Montano Family', role: 'Regulars since 2023' },
+  { stars: 5, text: 'We ordered the Large pancit bihon bilao for my lola’s birthday. Fifteen of us ate and there was still some left to take home.', name: 'Remelyn Delit', role: 'Birthday bilao order' },
+  { stars: 5, text: 'Delivery got to our dorm in under 40 minutes and the rice was still hot. The Budget Meal B is my go-to before exams.', name: 'Mark Joseph Sarmiento.', role: 'Educ Student' },
+  { stars: 4, text: 'The halo-halo is huge for the price. Come early if you want the sisig, because it runs out fast at lunch.', name: 'Carina Pantig', role: 'Weekend regular' },
+  { stars: 5, text: 'I booked the function room for our office Christmas lunch. Easy to order, on time, and nobody left hungry.', name: 'Joshua Kawaling', role: 'Home Office' }
 ];
 
 document.addEventListener('DOMContentLoaded', () => {
