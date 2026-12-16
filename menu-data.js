@@ -53,29 +53,29 @@ const dishes = [
   { n: 'Tortang Talong', c: 'rice', p: 49, d: 'Grilled eggplant dipped in seasoned beaten egg and pan-fried until golden brown.', i: 'talongg', meal: true },
 
   // LUTONG ULAM: customers can choose solo or with rice
-  { n: 'Pritong Tilapia', c: 'rice', d: 'Crispy fried tilapia. Choose solo or with rice.', variants: [{ label: 'Solo', p: 65, meal: false }, { label: 'With rice', p: 80, meal: true }] },
-  { n: 'Tinolang Manok', c: 'rice', d: 'Chicken soup with ginger and vegetables. Choose solo or with rice.', variants: [{ label: 'Solo', p: 70, meal: false }, { label: 'With rice', p: 85, meal: true }] },
+  { n: 'Pritong Tilapia', c: 'rice', d: 'Crispy fried tilapia. Choose solo or with rice.', i: '1534596382981-1974b10d4e1a', variants: [{ label: 'Solo', p: 65, meal: false }, { label: 'With rice', p: 80, meal: true }] },
+  { n: 'Tinolang Manok', c: 'rice', d: 'Chicken soup with ginger and vegetables. Choose solo or with rice.',  i: '1534596382981-1974b10d4e1a', variants: [{ label: 'Solo', p: 70, meal: false }, { label: 'With rice', p: 85, meal: true }] },
   { n: 'Ginisang Monggo', c: 'rice', d: 'Filipino mung bean stew. Choose solo or with rice.', i: '1534596382981-1974b10d4e1a', variants: [{ label: 'Solo', p: 40, meal: false }, { label: 'With rice', p: 55, meal: true }] },
 
   // SILOG MEALS
-  { n: 'Tapsilog', c: 'rice', p: 99, d: 'Beef tapa + rice + egg.', meal: true },
-  { n: 'Tocilog', c: 'rice', p: 89, d: 'Tocino + rice + egg.', meal: true },
-  { n: 'Hotsilog', c: 'rice', p: 65, d: 'Hotdog + rice + egg.', meal: true },
-  { n: 'Cornsilog', c: 'rice', p: 85, d: 'Corned beef + rice + egg.', meal: true },
-  { n: 'Bangsilog', c: 'rice', p: 99, d: 'Bangus + rice + egg.', meal: true },
-  { n: 'Porksilog', c: 'rice', p: 99, d: 'Pork chop + rice + egg.', meal: true },
-  { n: 'Hamsilog', c: 'rice', p: 75, d: 'Ham + rice + egg.', meal: true },
-  { n: 'Sisigsilog', c: 'rice', p: 99, d: 'Pork sisig + rice + egg.', meal: true },
+  { n: 'Tapsilog', c: 'rice', p: 99, d: 'Beef tapa + rice + egg.', i: '1534596382981-1974b10d4e1a', meal: true },
+  { n: 'Tocilog', c: 'rice', p: 89, d: 'Tocino + rice + egg.', i: '1534596382981-1974b10d4e1a', meal: true },
+  { n: 'Hotsilog', c: 'rice', p: 65, d: 'Hotdog + rice + egg.', i: '1534596382981-1974b10d4e1a', meal: true },
+  { n: 'Cornsilog', c: 'rice', p: 85, d: 'Corned beef + rice + egg.', i: '1534596382981-1974b10d4e1a', meal: true },
+  { n: 'Bangsilog', c: 'rice', p: 99, d: 'Bangus + rice + egg.', i: '1534596382981-1974b10d4e1a', meal: true },
+  { n: 'Porksilog', c: 'rice', p: 99, d: 'Pork chop + rice + egg.', i: '1534596382981-1974b10d4e1a', meal: true },
+  { n: 'Hamsilog', c: 'rice', p: 75, d: 'Ham + rice + egg.', i: '1534596382981-1974b10d4e1a', meal: true },
+  { n: 'Sisigsilog', c: 'rice', p: 99, d: 'Pork sisig + rice + egg.', i: '1534596382981-1974b10d4e1a', meal: true },
 
   // OTHER RICE MEALS
-  { n: 'Chicken Nuggets with Rice', c: 'rice', p: 65, d: 'Chicken nuggets served with rice.', meal: true },
-  { n: 'Burger Steak with Rice', c: 'rice', p: 75, d: 'Burger steak served with rice.', meal: true },
+  { n: 'Chicken Nuggets with Rice', c: 'rice', p: 65, d: 'Chicken nuggets served with rice.', i: '1534596382981-1974b10d4e1a', meal: true },
+  { n: 'Burger Steak with Rice', c: 'rice', p: 75, d: 'Burger steak served with rice.', i: '1534596382981-1974b10d4e1a', meal: true },
 
   // SPECIAL BUDGET MEALS
-  { n: 'Budget Meal A', c: 'rice', p: 59, d: '1 ulam + rice.', meal: true, f: 'Budget meal' },
-  { n: 'Budget Meal B', c: 'rice', p: 75, d: '1 ulam + rice + egg.', meal: true, f: 'Budget meal' },
-  { n: 'Budget Meal C', c: 'rice', p: 99, d: '2 ulam + rice.', meal: true, f: 'Budget meal' },
-  { n: 'Silog Special', c: 'rice', p: 110, d: 'Any regular silog + one drink.', meal: false, f: 'Combo' },
+  { n: 'Budget Meal A', c: 'rice', p: 59, d: '1 ulam + rice.', i: '1534596382981-1974b10d4e1a', meal: true, f: 'Budget meal' },
+  { n: 'Budget Meal B', c: 'rice', p: 75, d: '1 ulam + rice + egg.', i: '1534596382981-1974b10d4e1a', meal: true, f: 'Budget meal' },
+  { n: 'Budget Meal C', c: 'rice', p: 99, d: '2 ulam + rice.', i: '1534596382981-1974b10d4e1a', meal: true, f: 'Budget meal' },
+  { n: 'Silog Special', c: 'rice', p: 110, d: 'Any regular silog + one drink.', i: '1534596382981-1974b10d4e1a', meal: false, f: 'Combo' },
 
   // FOR SHARING
   { n: 'Lechon kawali', c: 'share', p: 299, d: 'Crispy deep-fried pork belly with liver sauce. Good for 2 to 3.', i: '1688084403060-3594a4b8ff8d', f: 'Sells out' },
