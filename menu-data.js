@@ -53,50 +53,50 @@ const dishes = [
   { n: 'Tortang Talong', c: 'rice', p: 49, d: 'Grilled eggplant dipped in seasoned beaten egg and pan-fried until golden brown.', i: 'talongg', meal: true },
 
   // LUTONG ULAM: customers can choose solo or with rice
-  { n: 'Pritong Tilapia', c: 'rice', d: 'Crispy fried tilapia. Choose solo or with rice.', i: '1534596382981-1974b10d4e1a', variants: [{ label: 'Solo', p: 65, meal: false }, { label: 'With rice', p: 80, meal: true }] },
-  { n: 'Tinolang Manok', c: 'rice', d: 'Chicken soup with ginger and vegetables. Choose solo or with rice.',  i: '1534596382981-1974b10d4e1a', variants: [{ label: 'Solo', p: 70, meal: false }, { label: 'With rice', p: 85, meal: true }] },
+  { n: 'Pritong Tilapia', c: 'rice', d: 'Crispy fried tilapia. Choose solo or with rice.', i: 'Tilapia', variants: [{ label: 'Solo', p: 65, meal: false }, { label: 'With rice', p: 80, meal: true }] },
+  { n: 'Tinolang Manok', c: 'rice', d: 'Chicken soup with ginger and vegetables. Choose solo or with rice.',  i: 'Tinola', variants: [{ label: 'Solo', p: 70, meal: false }, { label: 'With rice', p: 85, meal: true }] },
   { n: 'Ginisang Monggo', c: 'rice', d: 'Filipino mung bean stew. Choose solo or with rice.', i: '1534596382981-1974b10d4e1a', variants: [{ label: 'Solo', p: 40, meal: false }, { label: 'With rice', p: 55, meal: true }] },
 
   // SILOG MEALS
-  { n: 'Tapsilog', c: 'rice', p: 99, d: 'Beef tapa + rice + egg.', i: '1534596382981-1974b10d4e1a', meal: true },
-  { n: 'Tocilog', c: 'rice', p: 89, d: 'Tocino + rice + egg.', i: '1534596382981-1974b10d4e1a', meal: true },
-  { n: 'Hotsilog', c: 'rice', p: 65, d: 'Hotdog + rice + egg.', i: '1534596382981-1974b10d4e1a', meal: true },
-  { n: 'Cornsilog', c: 'rice', p: 85, d: 'Corned beef + rice + egg.', i: '1534596382981-1974b10d4e1a', meal: true },
-  { n: 'Bangsilog', c: 'rice', p: 99, d: 'Bangus + rice + egg.', i: '1534596382981-1974b10d4e1a', meal: true },
-  { n: 'Porksilog', c: 'rice', p: 99, d: 'Pork chop + rice + egg.', i: '1534596382981-1974b10d4e1a', meal: true },
-  { n: 'Hamsilog', c: 'rice', p: 75, d: 'Ham + rice + egg.', i: '1534596382981-1974b10d4e1a', meal: true },
-  { n: 'Sisigsilog', c: 'rice', p: 99, d: 'Pork sisig + rice + egg.', i: '1534596382981-1974b10d4e1a', meal: true },
+  { n: 'Tapsilog', c: 'rice', p: 99, d: 'Beef tapa + rice + egg.', i: 'Tapsi', meal: true },
+  { n: 'Tocilog', c: 'rice', p: 89, d: 'Tocino + rice + egg.', i: 'tocino', meal: true },
+  { n: 'Hotsilog', c: 'rice', p: 65, d: 'Hotdog + rice + egg.', i: 'hotdog', meal: true },
+  { n: 'Cornsilog', c: 'rice', p: 85, d: 'Corned beef + rice + egg.', i: 'corn', meal: true },
+  { n: 'Bangsilog', c: 'rice', p: 99, d: 'Bangus + rice + egg.', i: 'bang', meal: true },
+  { n: 'Porksilog', c: 'rice', p: 99, d: 'Pork chop + rice + egg.', i: 'pork', meal: true },
+  { n: 'Hamsilog', c: 'rice', p: 75, d: 'Ham + rice + egg.', i: 'ham', meal: true },
+  { n: 'Sisigsilog', c: 'rice', p: 99, d: 'Pork sisig + rice + egg.', i: 'sisig', meal: true },
 
   // OTHER RICE MEALS
-  { n: 'Chicken Nuggets with Rice', c: 'rice', p: 65, d: 'Chicken nuggets served with rice.', i: '1534596382981-1974b10d4e1a', meal: true },
-  { n: 'Burger Steak with Rice', c: 'rice', p: 75, d: 'Burger steak served with rice.', i: '1534596382981-1974b10d4e1a', meal: true },
+  { n: 'Chicken Nuggets with Rice', c: 'rice', p: 65, d: 'Chicken nuggets served with rice.', i: 'Nuggets', meal: true },
+  { n: 'Burger Steak with Rice', c: 'rice', p: 75, d: 'Burger steak served with rice.', i: 'bursteak', meal: true },
 
   // SPECIAL BUDGET MEALS
-  { n: 'Budget Meal A', c: 'rice', p: 59, d: '1 ulam + rice.', i: '1534596382981-1974b10d4e1a', meal: true, f: 'Budget meal' },
-  { n: 'Budget Meal B', c: 'rice', p: 75, d: '1 ulam + rice + egg.', i: '1534596382981-1974b10d4e1a', meal: true, f: 'Budget meal' },
-  { n: 'Budget Meal C', c: 'rice', p: 99, d: '2 ulam + rice.', i: '1534596382981-1974b10d4e1a', meal: true, f: 'Budget meal' },
-  { n: 'Silog Special', c: 'rice', p: 110, d: 'Any regular silog + one drink.', i: '1534596382981-1974b10d4e1a', meal: false, f: 'Combo' },
+  { n: 'Budget Meal A', c: 'rice', p: 59, d: '1 ulam + rice.', meal: true, f: 'Budget meal' },
+  { n: 'Budget Meal B', c: 'rice', p: 75, d: '1 ulam + rice + egg.', meal: true, f: 'Budget meal' },
+  { n: 'Budget Meal C', c: 'rice', p: 99, d: '2 ulam + rice.', meal: true, f: 'Budget meal' },
+  { n: 'Silog Special', c: 'rice', p: 110, d: 'Any regular silog + one drink.', meal: false, f: 'Combo' },
 
   // FOR SHARING
   { n: 'Lechon kawali', c: 'share', p: 299, d: 'Crispy deep-fried pork belly with liver sauce. Good for 2 to 3.', i: '1688084403060-3594a4b8ff8d', f: 'Sells out' },
-  { n: 'Crispy pata', c: 'share', p: 449, d: 'Deep-fried pork knuckle with soy-vinegar dip. Good for 3 to 4.', i: '1759392773285-0f86affdf1df' },
+  { n: 'Crispy pata', c: 'share', p: 449, d: 'Deep-fried pork knuckle with soy-vinegar dip. Good for 3 to 4.', i: 'pata' },
   { n: 'Inihaw platter', c: 'share', p: 349, d: 'Grilled pork, grilled fish, rice, salted egg, and calamansi on banana leaf.', i: '1537495988501-f9cd94a78f3e' },
   { n: 'Fresh lumpia (2 pcs)', c: 'share', p: 89, d: 'Vegetables in a soft crepe with sweet peanut sauce.', i: '1695712641569-05eee7b37b6d', f: 'No pork' },
   { n: 'Pork Lumpia', c: 'share', p: 99, d: 'Crispy spring rolls filled with seasoned ground pork and fresh vegetables.', i: 'lumpia' },
-  { n: 'Pork Big Siomai', c: 'share', p: 89, d: 'Large steamed pork dumplings filled with seasoned ground pork and served with dipping sauce.', i: 'siomai' },
+  { n: 'Pork Big Siomai', c: 'share', p: 89, d: 'Large steamed pork dumplings filled with seasoned ground pork and served with dipping sauce.', i: 'siomaii' },
   { n: 'Barkada Meal', c: 'share', p: 299, d: '3 rice meals + 3 drinks.', f: 'Sharing combo' },
 
   // GRILL AND SHORT ORDERS / SNACKS
   { n: 'Inihaw na pusit', c: 'grill', p: 189, d: 'Grilled squid stuffed with tomato and onion.', i: '1688084398814-8926f7d56ebe' },
   { n: 'Pork barbecue (5 sticks)', c: 'grill', p: 125, d: 'Sweet soy-marinated pork, grilled over charcoal.', i: '1704865192176-d15656117a76' },
-  { n: 'French Fries', c: 'grill', p: 45, d: 'Crispy golden fries.' },
-  { n: 'Pancit Canton', c: 'grill', p: 50, d: 'Stir-fried Filipino canton noodles.' },
-  { n: 'Pancit Bihon', c: 'grill', p: 50, d: 'Classic Filipino rice noodles with vegetables.' },
-  { n: "Tokwa't Baboy", c: 'grill', p: 65, d: 'Tofu and pork served with savory vinegar dressing.' }
+  { n: 'French Fries', c: 'grill', p: 45, d: 'Crispy golden fries.', i: 'fries' },
+  { n: 'Pancit Canton', c: 'grill', p: 50, d: 'Stir-fried Filipino canton noodles.', i: 'canton' },
+  { n: 'Pancit Bihon', c: 'grill', p: 50, d: 'Classic Filipino rice noodles with vegetables.', i: 'bihon' },
+  { n: "Tokwa't Baboy", c: 'grill', p: 65, d: 'Tofu and pork served with savory vinegar dressing.', i: 'tokwa' }
 ];
 
 const desserts = [
-  { n: 'Banana Cue', p: 20 },
+  { n: 'Banana Cue', p: 20, i: '1704865192176-d15656117a76' },
   { n: 'Kamote Cue', p: 20 },
   { n: 'Ginataang Bilo-Bilo', p: 45 },
   { n: 'Mais con Yelo', p: 40 },
