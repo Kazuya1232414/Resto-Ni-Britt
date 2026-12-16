@@ -17,6 +17,7 @@ const PHOTO_FILES = {
   'bilao-spaghetti': 'spag.jpg',
   'bilao-carbonara': 'carb.jpg',
   'bilao-assorted-kakanin': 'assorted.jpg',
+  'bilao-palitaw': 'palubog.webp',
   'bilao-pichi-pichi-with-cheese': 'pichi.jpg',
   'bilao-kutsinta-with-yema': 'kutsinta.jpg',
   'bilao-sapin-sapin': 'sapin.jpg',
@@ -35,7 +36,6 @@ const PHOTO_FILES = {
   'bilao-pork-sisig': 'sisigs.jpg',
   'bilao-chicharon-bulaklak': 'bulaklak.jpg',
   'bilao-crispy-liempo': 'liempo.jpg',
-  'bilao-palitaw': 'palubog.webp',
   // packages (temporary: reuse a matching bilao photo until you upload package photos)
   'package-1': 'bihon bilao.webp',
   'package-2': 'spag.jpg',
