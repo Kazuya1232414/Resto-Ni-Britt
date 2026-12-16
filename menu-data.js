@@ -35,6 +35,7 @@ const PHOTO_FILES = {
   'bilao-pork-sisig': 'sisigs.jpg',
   'bilao-chicharon-bulaklak': 'bulaklak.jpg',
   'bilao-crispy-liempo': 'liempo.jpg',
+  'bilao-palitaw': 'palitaw.webp',
   // packages (temporary: reuse a matching bilao photo until you upload package photos)
   'package-1': 'bihon bilao.webp',
   'package-2': 'spag.jpg',
@@ -181,7 +182,7 @@ const bilaoGroups = [
       { n: 'Pichi-Pichi with Cheese', d: 'Soft cassava pichi-pichi topped with cheese.', prices: [300, 500, 750] },
       { n: 'Kutsinta with Yema', d: 'Chewy kutsinta topped with sweet yema.', prices: [250, 450, 650] },
       { n: 'Sapin-Sapin', d: 'Layered colorful Filipino rice cake.', prices: [350, 600, 900] },
-      { n: 'Palitaw', d: 'Chewy rice cakes with coconut and sesame.', prices: [300, 500, 750] },
+      { n: 'Palitaw', d: 'Chewy rice cakes with coconut and sesame.', prices: [300, 500, 750], i: 'tokwa' },
       { n: 'Assorted Puto', d: 'Assorted steamed Filipino rice cakes.', prices: [250, 450, 650] },
       { n: 'Cassava Cake', d: 'Baked cassava cake.', prices: [350, 600, 900] }
     ]
@@ -192,7 +193,7 @@ const bilaoGroups = [
       { n: 'Mango Graham Float', d: 'Chilled mango and graham dessert.', prices: [350, 600, 900] },
       { n: 'Buko Pandan', d: 'Creamy coconut and pandan dessert.', prices: [350, 600, 900] },
       { n: 'Fruit Salad', d: 'Creamy Filipino-style fruit salad.', prices: [400, 650, 950] },
-      { n: 'Coffee Jelly', d: 'Coffee-flavored jelly dessert.', prices: [300, 500, 750] },
+      { n: 'Coffee Jelly', d: 'Coffee-flavored jelly dessert.', prices: [300, 500, 750], i: 'coffee' },
       { n: 'Leche Flan', d: 'Classic Filipino caramel custard.', prices: [250, 450, 700] },
       { n: 'Maja Blanca', d: 'Creamy Filipino coconut pudding.', prices: [300, 500, 750] },
       { n: 'Buko Salad', d: 'Creamy young coconut salad.', prices: [400, 650, 950] }
