@@ -1,6 +1,47 @@
 /* Menu data shared by index.html and full-menu.html. Edit prices and dishes HERE only. */
 const peso = n => '₱' + n.toLocaleString('en-PH');
-const img = id => `images/${id}.jpg`;
+
+/* ---------- PHOTO FILES: for pictures that are NOT plain .jpg or whose filename differs from the item's `i` ----------
+   Key = the item's `i` value, value = exact filename inside images/. Anything not listed here uses images/<i>.jpg */
+const PHOTO_FILES = {
+  // dishes
+  tocino: 'tocino.webp',
+  bursteak: 'bursteak.webp',
+  canton: 'canton.webp',
+  corn: 'corn.png',
+  tilapia: 'tilapia.avif',
+  // bilao trays
+  'bilao-pancit-bihon': 'bihon bilao.webp',
+  'bilao-pancit-canton': 'pancitbilao.jpg',
+  'bilao-pancit-palabok': 'palabok.jpg',
+  'bilao-spaghetti': 'spag.jpg',
+  'bilao-carbonara': 'carb.jpg',
+  'bilao-assorted-kakanin': 'assorted.jpg',
+  'bilao-pichi-pichi-with-cheese': 'pichi.jpg',
+  'bilao-kutsinta-with-yema': 'kutsinta.jpg',
+  'bilao-sapin-sapin': 'sapin.jpg',
+  'bilao-assorted-puto': 'puto.jpg',
+  'bilao-cassava-cake': 'cassava.jpg',
+  'bilao-mango-graham-float': 'mango.jpg',
+  'bilao-buko-pandan': 'buko.jpg',
+  'bilao-fruit-salad': 'fruit.jpg',
+  'bilao-leche-flan': 'leche.jpg',
+  'bilao-maja-blanca': 'maja.jpg',
+  'bilao-buko-salad': 'salad.jpg',
+  'bilao-lumpiang-shanghai': 'lump bilao.jpg',
+  'bilao-chicken-wings': 'wings.jpg',
+  'bilao-pork-bbq': 'bbqbilao.jpg',
+  'bilao-fried-chicken': 'bilaochick.jpg',
+  'bilao-pork-sisig': 'sisigs.jpg',
+  'bilao-chicharon-bulaklak': 'bulaklak.jpg',
+  'bilao-crispy-liempo': 'liempo.jpg',
+  // packages (temporary: reuse a matching bilao photo until you upload package photos)
+  'package-1': 'bihon bilao.webp',
+  'package-2': 'spag.jpg',
+  'package-3': 'bbqbilao.jpg',
+  'package-4': 'bilaochick.jpg'
+};
+const img = id => `images/${encodeURI(PHOTO_FILES[id] || id + '.jpg')}`;
 
 /* ---------- AVAILABILITY: edit these when the kitchen runs out ----------
    Put a dish name here and it greys out and cannot be added to the tray.
@@ -42,7 +83,7 @@ const dishes = [
   { n: 'Pork adobo', c: 'rice', p: 99, d: 'Braised in soy, vinegar, and garlic, with a boiled egg.', i: '1733197013172-95597433e89e', f: 'Best seller', meal: true },
   { n: 'Sizzling sisig', c: 'rice', p: 129, d: 'Chopped crispy pork, onion, chili, and egg on a hot plate.', i: '1658713064117-51f51ecfaf69', f: 'Spicy', meal: true },
   { n: 'Sinigang na baboy', c: 'rice', p: 119, d: 'Pork in sour tamarind soup with fresh vegetables.', i: 'Sinigang', meal: true },
-  { n: 'Chicken silog', c: 'rice', p: 109, d: 'Fried chicken, garlic rice, fried egg, and achara.', i: '1766050587783-1c90751275dd', meal: true },
+  { n: 'Chicken silog', c: 'rice', p: 109, d: 'Fried chicken, garlic rice, fried egg, and achara.', i: 'Chicksilog', meal: true },
   { n: 'Longganisa meal', c: 'rice', p: 95, d: 'Sweet pork sausage, rice, salted egg, and tomato.', i: '1536489885071-87983c3e2859', meal: true },
   { n: 'Pork humba', c: 'rice', p: 115, d: 'Pork belly slow-cooked in soy, sugar, and black beans.', i: 'Humba', meal: true },
   { n: 'Chicken Afritada', c: 'rice', p: 99, d: 'Tender chicken simmered in tomato sauce with potatoes, carrots, and bell peppers.', i: 'Afritada', meal: true },
@@ -53,8 +94,8 @@ const dishes = [
   { n: 'Tortang Talong', c: 'rice', p: 49, d: 'Grilled eggplant dipped in seasoned beaten egg and pan-fried until golden brown.', i: 'talongg', meal: true },
 
   // LUTONG ULAM: customers can choose solo or with rice
-  { n: 'Pritong Tilapia', c: 'rice', d: 'Crispy fried tilapia. Choose solo or with rice.', i: 'Tilapia', variants: [{ label: 'Solo', p: 65, meal: false }, { label: 'With rice', p: 80, meal: true }] },
-  { n: 'Tinolang Manok', c: 'rice', d: 'Chicken soup with ginger and vegetables. Choose solo or with rice.',  i: 'Tinola', variants: [{ label: 'Solo', p: 70, meal: false }, { label: 'With rice', p: 85, meal: true }] },
+  { n: 'Pritong Tilapia', c: 'rice', d: 'Crispy fried tilapia. Choose solo or with rice.', i: 'tilapia', variants: [{ label: 'Solo', p: 65, meal: false }, { label: 'With rice', p: 80, meal: true }] },
+  { n: 'Tinolang Manok', c: 'rice', d: 'Chicken soup with ginger and vegetables. Choose solo or with rice.', i: 'Tinola', variants: [{ label: 'Solo', p: 70, meal: false }, { label: 'With rice', p: 85, meal: true }] },
   { n: 'Ginisang Monggo', c: 'rice', d: 'Filipino mung bean stew. Choose solo or with rice.', i: '1534596382981-1974b10d4e1a', variants: [{ label: 'Solo', p: 40, meal: false }, { label: 'With rice', p: 55, meal: true }] },
 
   // SILOG MEALS
@@ -120,52 +161,53 @@ const drinks = [
   { n: 'Iced Coffee', p: 35 }
 ];
 
-/* Bilao menu: each tray has three selectable sizes and prices. */
+/* Bilao menu: each tray has three selectable sizes and prices.
+   Photos are set automatically from the tray name (see PHOTO_FILES at the top). */
 const bilaoGroups = [
   {
     title: 'A. Pancit & Noodle Bilao',
     items: [
-      { n: 'Pancit Bihon', d: 'Classic Filipino rice noodles for sharing.', prices: [350, 600, 900] , i: 'tokwa' },
-      { n: 'Pancit Canton', d: 'Stir-fried canton noodles for sharing.', prices: [400, 650, 950] , i: 'tokwa' },
-      { n: 'Pancit Palabok', d: 'Rice noodles with palabok sauce and toppings.', prices: [450, 750, 1100] , i: 'tokwa' },
-      { n: 'Spaghetti', d: 'Filipino-style sweet spaghetti.', prices: [350, 600, 900] , i: 'tokwa' },
-      { n: 'Carbonara', d: 'Creamy carbonara pasta.', prices: [450, 750, 1100] , i: 'tokwa' }
+      { n: 'Pancit Bihon', d: 'Classic Filipino rice noodles for sharing.', prices: [350, 600, 900] },
+      { n: 'Pancit Canton', d: 'Stir-fried canton noodles for sharing.', prices: [400, 650, 950] },
+      { n: 'Pancit Palabok', d: 'Rice noodles with palabok sauce and toppings.', prices: [450, 750, 1100] },
+      { n: 'Spaghetti', d: 'Filipino-style sweet spaghetti.', prices: [350, 600, 900] },
+      { n: 'Carbonara', d: 'Creamy carbonara pasta.', prices: [450, 750, 1100] }
     ]
   },
   {
     title: 'B. Filipino Merienda Bilao',
     items: [
-      { n: 'Assorted Kakanin', d: 'A selection of Filipino rice cakes.', prices: [350, 600, 900] , i: 'tokwa' },
-      { n: 'Pichi-Pichi with Cheese', d: 'Soft cassava pichi-pichi topped with cheese.', prices: [300, 500, 750] , i: 'tokwa' },
-      { n: 'Kutsinta with Yema', d: 'Chewy kutsinta topped with sweet yema.', prices: [250, 450, 650] , i: 'tokwa' },
-      { n: 'Sapin-Sapin', d: 'Layered colorful Filipino rice cake.', prices: [350, 600, 900] , i: 'tokwa' },
-      { n: 'Palitaw', d: 'Chewy rice cakes with coconut and sesame.', prices: [300, 500, 750] , i: 'tokwa' },
-      { n: 'Assorted Puto', d: 'Assorted steamed Filipino rice cakes.', prices: [250, 450, 650], i: 'tokwa' },
+      { n: 'Assorted Kakanin', d: 'A selection of Filipino rice cakes.', prices: [350, 600, 900] },
+      { n: 'Pichi-Pichi with Cheese', d: 'Soft cassava pichi-pichi topped with cheese.', prices: [300, 500, 750] },
+      { n: 'Kutsinta with Yema', d: 'Chewy kutsinta topped with sweet yema.', prices: [250, 450, 650] },
+      { n: 'Sapin-Sapin', d: 'Layered colorful Filipino rice cake.', prices: [350, 600, 900] },
+      { n: 'Palitaw', d: 'Chewy rice cakes with coconut and sesame.', prices: [300, 500, 750] },
+      { n: 'Assorted Puto', d: 'Assorted steamed Filipino rice cakes.', prices: [250, 450, 650] },
       { n: 'Cassava Cake', d: 'Baked cassava cake.', prices: [350, 600, 900] }
     ]
   },
   {
     title: 'C. Filipino Dessert Bilao',
     items: [
-      { n: 'Mango Graham Float', d: 'Chilled mango and graham dessert.', prices: [350, 600, 900] , i: 'tokwa' },
-      { n: 'Buko Pandan', d: 'Creamy coconut and pandan dessert.', prices: [350, 600, 900] , i: 'tokwa' },
-      { n: 'Fruit Salad', d: 'Creamy Filipino-style fruit salad.', prices: [400, 650, 950] , i: 'tokwa' },
-      { n: 'Coffee Jelly', d: 'Coffee-flavored jelly dessert.', prices: [300, 500, 750] , i: 'tokwa' },
-      { n: 'Leche Flan', d: 'Classic Filipino caramel custard.', prices: [250, 450, 700] , i: 'tokwa' },
-      { n: 'Maja Blanca', d: 'Creamy Filipino coconut pudding.', prices: [300, 500, 750] , i: 'tokwa' },
+      { n: 'Mango Graham Float', d: 'Chilled mango and graham dessert.', prices: [350, 600, 900] },
+      { n: 'Buko Pandan', d: 'Creamy coconut and pandan dessert.', prices: [350, 600, 900] },
+      { n: 'Fruit Salad', d: 'Creamy Filipino-style fruit salad.', prices: [400, 650, 950] },
+      { n: 'Coffee Jelly', d: 'Coffee-flavored jelly dessert.', prices: [300, 500, 750] },
+      { n: 'Leche Flan', d: 'Classic Filipino caramel custard.', prices: [250, 450, 700] },
+      { n: 'Maja Blanca', d: 'Creamy Filipino coconut pudding.', prices: [300, 500, 750] },
       { n: 'Buko Salad', d: 'Creamy young coconut salad.', prices: [400, 650, 950] }
     ]
   },
   {
     title: 'D. Party Food Bilao',
     items: [
-      { n: 'Lumpiang Shanghai', d: 'Crispy bite-sized Filipino spring rolls.', prices: [350, 650, 950], i: 'tokwa' },
-      { n: 'Chicken Wings', d: 'Flavorful chicken wings for sharing.', prices: [450, 750, 1100], i: 'tokwa' },
-      { n: 'Pork BBQ', d: 'Sweet and savory grilled pork barbecue.', prices: [450, 750, 1100], i: 'tokwa' },
-      { n: 'Fried Chicken', d: 'Crispy fried chicken pieces.', prices: [400, 700, 1000], i: 'tokwa' },
-      { n: 'Pork Sisig', d: 'Sizzling-style chopped pork sisig.', prices: [400, 700, 1000], i: 'tokwa' },
-      { n: 'Chicharon Bulaklak', d: 'Crispy pork ruffle fat for pulutan and sharing.', prices: [450, 750, 1100], i: 'tokwa' },
-      { n: 'Crispy Liempo', d: 'Crispy pork belly slices.', prices: [500, 850, 1250], i: 'tokwa' }
+      { n: 'Lumpiang Shanghai', d: 'Crispy bite-sized Filipino spring rolls.', prices: [350, 650, 950] },
+      { n: 'Chicken Wings', d: 'Flavorful chicken wings for sharing.', prices: [450, 750, 1100] },
+      { n: 'Pork BBQ', d: 'Sweet and savory grilled pork barbecue.', prices: [450, 750, 1100] },
+      { n: 'Fried Chicken', d: 'Crispy fried chicken pieces.', prices: [400, 700, 1000] },
+      { n: 'Pork Sisig', d: 'Sizzling-style chopped pork sisig.', prices: [400, 700, 1000] },
+      { n: 'Chicharon Bulaklak', d: 'Crispy pork ruffle fat for pulutan and sharing.', prices: [450, 750, 1100] },
+      { n: 'Crispy Liempo', d: 'Crispy pork belly slices.', prices: [500, 850, 1250] }
     ]
   }
 ];
@@ -184,20 +226,20 @@ const bilaoPackages = [
 ];
 
 
-/* ---------- PHOTOS: every item looks for its own file in images/ ----------
-   Dishes: images/<name>.jpg   Desserts: images/dessert-<name>.jpg   Drinks: images/drink-<name>.jpg
-   Bilao: images/bilao-<name>.jpg   Packages: images/package-1.jpg ... (see photo-checklist.md for the full list).
-   If a file is missing, the card shows the dish name on a plain tile. No emoji anywhere. */
+/* ---------- PHOTOS ----------
+   Dishes use the `i` written on each dish. Bilao trays and packages get their key automatically below,
+   and PHOTO_FILES (top of file) tells the site which real file in images/ to use.
+   Desserts and drinks have no photos. If a photo file is missing, the card shows the dish name on a plain tile. */
 const slug = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/&/g, 'and').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
 const escHtml = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 dishes.forEach(d => { d.i = d.i || slug(d.n); });
-desserts.forEach(d => { d.i = 'dessert-' + slug(d.n); });
-drinks.forEach(d => { d.i = 'drink-' + slug(d.n); });
+desserts.forEach(d => { d.i = ''; });
+drinks.forEach(d => { d.i = ''; });
 bilaoGroups.forEach(g => g.items.forEach(it => { it.i = 'bilao-' + slug(it.n); }));
 bilaoPackages.forEach((p, k) => { p.i = 'package-' + (k + 1); });
-/* Photo with a name tile behind it: if the file is missing, only the photo hides, so flags and buttons stay. */
-const photoHtml = d => `<img src="${img(d.i)}" alt="${escHtml(d.n)}" loading="lazy" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><div class="food-placeholder" role="img" aria-label="${escHtml(d.n)}" hidden><span>${escHtml(d.n)}</span></div>`;
-const thumbHtml = d => `<img class="x-thumb" src="${img(d.i)}" alt="" loading="lazy" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span class="x-thumb none" hidden>${escHtml(d.n[0])}</span>`;
+/* Photo with a name tile behind it: if the file is missing, only the photo hides, so flags and buttons stay. Items with no `i` show no photo at all. */
+const photoHtml = d => !d.i ? '' : `<img src="${img(d.i)}" alt="${escHtml(d.n)}" loading="lazy" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><div class="food-placeholder" role="img" aria-label="${escHtml(d.n)}" hidden><span>${escHtml(d.n)}</span></div>`;
+const thumbHtml = d => !d.i ? '' : `<img class="x-thumb" src="${img(d.i)}" alt="" loading="lazy" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span class="x-thumb none" hidden>${escHtml(d.n[0])}</span>`;
 
 /* Make all menu choices uniquely identifiable in the tray, including size options. */
 const cartProducts = [];
