@@ -41,7 +41,7 @@ const dishes = [
   // RICE MEALS: original favorites
   { n: 'Pork adobo', c: 'rice', p: 99, d: 'Braised in soy, vinegar, and garlic, with a boiled egg.', i: '1733197013172-95597433e89e', f: 'Best seller', meal: true },
   { n: 'Sizzling sisig', c: 'rice', p: 129, d: 'Chopped crispy pork, onion, chili, and egg on a hot plate.', i: '1658713064117-51f51ecfaf69', f: 'Spicy', meal: true },
-  { n: 'Sinigang na baboy', c: 'rice', p: 119, d: 'Pork in sour tamarind soup with fresh vegetables.', i: '1534596382981-1974b10d4e1a', meal: true },
+  { n: 'Sinigang na baboy', c: 'rice', p: 119, d: 'Pork in sour tamarind soup with fresh vegetables.', i: 'Sinigang', meal: true },
   { n: 'Chicken silog', c: 'rice', p: 109, d: 'Fried chicken, garlic rice, fried egg, and achara.', i: '1766050587783-1c90751275dd', meal: true },
   { n: 'Longganisa meal', c: 'rice', p: 95, d: 'Sweet pork sausage, rice, salted egg, and tomato.', i: '1536489885071-87983c3e2859', meal: true },
   { n: 'Pork humba', c: 'rice', p: 115, d: 'Pork belly slow-cooked in soy, sugar, and black beans.', i: 'Humba', meal: true },
@@ -55,7 +55,7 @@ const dishes = [
   // LUTONG ULAM: customers can choose solo or with rice
   { n: 'Pritong Tilapia', c: 'rice', d: 'Crispy fried tilapia. Choose solo or with rice.', variants: [{ label: 'Solo', p: 65, meal: false }, { label: 'With rice', p: 80, meal: true }] },
   { n: 'Tinolang Manok', c: 'rice', d: 'Chicken soup with ginger and vegetables. Choose solo or with rice.', variants: [{ label: 'Solo', p: 70, meal: false }, { label: 'With rice', p: 85, meal: true }] },
-  { n: 'Ginisang Monggo', c: 'rice', d: 'Filipino mung bean stew. Choose solo or with rice.', i: '1673518415903-c243d36cd269', variants: [{ label: 'Solo', p: 40, meal: false }, { label: 'With rice', p: 55, meal: true }] },
+  { n: 'Ginisang Monggo', c: 'rice', d: 'Filipino mung bean stew. Choose solo or with rice.', i: '1534596382981-1974b10d4e1a', variants: [{ label: 'Solo', p: 40, meal: false }, { label: 'With rice', p: 55, meal: true }] },
 
   // SILOG MEALS
   { n: 'Tapsilog', c: 'rice', p: 99, d: 'Beef tapa + rice + egg.', meal: true },
