@@ -35,7 +35,7 @@ const PHOTO_FILES = {
   'bilao-pork-sisig': 'sisigs.jpg',
   'bilao-chicharon-bulaklak': 'bulaklak.jpg',
   'bilao-crispy-liempo': 'liempo.jpg',
-  'bilao-palitaw': 'palitaw.webp',
+  'bilao-palitaw': 'palubog.webp',
   // packages (temporary: reuse a matching bilao photo until you upload package photos)
   'package-1': 'bihon bilao.webp',
   'package-2': 'spag.jpg',
