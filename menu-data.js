@@ -44,7 +44,7 @@ const dishes = [
   { n: 'Sinigang na baboy', c: 'rice', p: 119, d: 'Pork in sour tamarind soup with fresh vegetables.', i: '1534596382981-1974b10d4e1a', meal: true },
   { n: 'Chicken silog', c: 'rice', p: 109, d: 'Fried chicken, garlic rice, fried egg, and achara.', i: '1766050587783-1c90751275dd', meal: true },
   { n: 'Longganisa meal', c: 'rice', p: 95, d: 'Sweet pork sausage, rice, salted egg, and tomato.', i: '1536489885071-87983c3e2859', meal: true },
-  { n: 'Pork humba', c: 'rice', p: 115, d: 'Pork belly slow-cooked in soy, sugar, and black beans.', i: '1673518415903-c243d36cd269', meal: true },
+  { n: 'Pork humba', c: 'rice', p: 115, d: 'Pork belly slow-cooked in soy, sugar, and black beans.', i: 'Humba', meal: true },
   { n: 'Chicken Afritada', c: 'rice', p: 99, d: 'Tender chicken simmered in tomato sauce with potatoes, carrots, and bell peppers.', i: 'Afritada', meal: true },
   { n: 'Chicken Curry', c: 'rice', p: 99, d: 'Tender chicken cooked in creamy coconut milk with potatoes, carrots, and curry spices.', i: 'curry', meal: true },
   { n: 'Fried Chicken', c: 'rice', p: 99, d: 'Crispy golden fried chicken, seasoned with savory herbs and spices.', i: 'chicken', meal: true },
@@ -55,7 +55,7 @@ const dishes = [
   // LUTONG ULAM: customers can choose solo or with rice
   { n: 'Pritong Tilapia', c: 'rice', d: 'Crispy fried tilapia. Choose solo or with rice.', variants: [{ label: 'Solo', p: 65, meal: false }, { label: 'With rice', p: 80, meal: true }] },
   { n: 'Tinolang Manok', c: 'rice', d: 'Chicken soup with ginger and vegetables. Choose solo or with rice.', variants: [{ label: 'Solo', p: 70, meal: false }, { label: 'With rice', p: 85, meal: true }] },
-  { n: 'Ginisang Monggo', c: 'rice', d: 'Filipino mung bean stew. Choose solo or with rice.', variants: [{ label: 'Solo', p: 40, meal: false }, { label: 'With rice', p: 55, meal: true }] },
+  { n: 'Ginisang Monggo', c: 'rice', d: 'Filipino mung bean stew. Choose solo or with rice.', i: '1673518415903-c243d36cd269', variants: [{ label: 'Solo', p: 40, meal: false }, { label: 'With rice', p: 55, meal: true }] },
 
   // SILOG MEALS
   { n: 'Tapsilog', c: 'rice', p: 99, d: 'Beef tapa + rice + egg.', meal: true },
