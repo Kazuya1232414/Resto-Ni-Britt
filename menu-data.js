@@ -96,7 +96,7 @@ const dishes = [
 ];
 
 const desserts = [
-  { n: 'Banana Cue', p: 20, i: '1704865192176-d15656117a76' },
+  { n: 'Banana Cue', p: 20 },
   { n: 'Kamote Cue', p: 20 },
   { n: 'Ginataang Bilo-Bilo', p: 45 },
   { n: 'Mais con Yelo', p: 40 },
@@ -125,47 +125,47 @@ const bilaoGroups = [
   {
     title: 'A. Pancit & Noodle Bilao',
     items: [
-      { n: 'Pancit Bihon', d: 'Classic Filipino rice noodles for sharing.', prices: [350, 600, 900] },
-      { n: 'Pancit Canton', d: 'Stir-fried canton noodles for sharing.', prices: [400, 650, 950] },
-      { n: 'Pancit Palabok', d: 'Rice noodles with palabok sauce and toppings.', prices: [450, 750, 1100] },
-      { n: 'Spaghetti', d: 'Filipino-style sweet spaghetti.', prices: [350, 600, 900] },
-      { n: 'Carbonara', d: 'Creamy carbonara pasta.', prices: [450, 750, 1100] }
+      { n: 'Pancit Bihon', d: 'Classic Filipino rice noodles for sharing.', prices: [350, 600, 900] , i: 'tokwa' },
+      { n: 'Pancit Canton', d: 'Stir-fried canton noodles for sharing.', prices: [400, 650, 950] , i: 'tokwa' },
+      { n: 'Pancit Palabok', d: 'Rice noodles with palabok sauce and toppings.', prices: [450, 750, 1100] , i: 'tokwa' },
+      { n: 'Spaghetti', d: 'Filipino-style sweet spaghetti.', prices: [350, 600, 900] , i: 'tokwa' },
+      { n: 'Carbonara', d: 'Creamy carbonara pasta.', prices: [450, 750, 1100] , i: 'tokwa' }
     ]
   },
   {
     title: 'B. Filipino Merienda Bilao',
     items: [
-      { n: 'Assorted Kakanin', d: 'A selection of Filipino rice cakes.', prices: [350, 600, 900] },
-      { n: 'Pichi-Pichi with Cheese', d: 'Soft cassava pichi-pichi topped with cheese.', prices: [300, 500, 750] },
-      { n: 'Kutsinta with Yema', d: 'Chewy kutsinta topped with sweet yema.', prices: [250, 450, 650] },
-      { n: 'Sapin-Sapin', d: 'Layered colorful Filipino rice cake.', prices: [350, 600, 900] },
-      { n: 'Palitaw', d: 'Chewy rice cakes with coconut and sesame.', prices: [300, 500, 750] },
-      { n: 'Assorted Puto', d: 'Assorted steamed Filipino rice cakes.', prices: [250, 450, 650] },
+      { n: 'Assorted Kakanin', d: 'A selection of Filipino rice cakes.', prices: [350, 600, 900] , i: 'tokwa' },
+      { n: 'Pichi-Pichi with Cheese', d: 'Soft cassava pichi-pichi topped with cheese.', prices: [300, 500, 750] , i: 'tokwa' },
+      { n: 'Kutsinta with Yema', d: 'Chewy kutsinta topped with sweet yema.', prices: [250, 450, 650] , i: 'tokwa' },
+      { n: 'Sapin-Sapin', d: 'Layered colorful Filipino rice cake.', prices: [350, 600, 900] , i: 'tokwa' },
+      { n: 'Palitaw', d: 'Chewy rice cakes with coconut and sesame.', prices: [300, 500, 750] , i: 'tokwa' },
+      { n: 'Assorted Puto', d: 'Assorted steamed Filipino rice cakes.', prices: [250, 450, 650], i: 'tokwa' },
       { n: 'Cassava Cake', d: 'Baked cassava cake.', prices: [350, 600, 900] }
     ]
   },
   {
     title: 'C. Filipino Dessert Bilao',
     items: [
-      { n: 'Mango Graham Float', d: 'Chilled mango and graham dessert.', prices: [350, 600, 900] },
-      { n: 'Buko Pandan', d: 'Creamy coconut and pandan dessert.', prices: [350, 600, 900] },
-      { n: 'Fruit Salad', d: 'Creamy Filipino-style fruit salad.', prices: [400, 650, 950] },
-      { n: 'Coffee Jelly', d: 'Coffee-flavored jelly dessert.', prices: [300, 500, 750] },
-      { n: 'Leche Flan', d: 'Classic Filipino caramel custard.', prices: [250, 450, 700] },
-      { n: 'Maja Blanca', d: 'Creamy Filipino coconut pudding.', prices: [300, 500, 750] },
+      { n: 'Mango Graham Float', d: 'Chilled mango and graham dessert.', prices: [350, 600, 900] , i: 'tokwa' },
+      { n: 'Buko Pandan', d: 'Creamy coconut and pandan dessert.', prices: [350, 600, 900] , i: 'tokwa' },
+      { n: 'Fruit Salad', d: 'Creamy Filipino-style fruit salad.', prices: [400, 650, 950] , i: 'tokwa' },
+      { n: 'Coffee Jelly', d: 'Coffee-flavored jelly dessert.', prices: [300, 500, 750] , i: 'tokwa' },
+      { n: 'Leche Flan', d: 'Classic Filipino caramel custard.', prices: [250, 450, 700] , i: 'tokwa' },
+      { n: 'Maja Blanca', d: 'Creamy Filipino coconut pudding.', prices: [300, 500, 750] , i: 'tokwa' },
       { n: 'Buko Salad', d: 'Creamy young coconut salad.', prices: [400, 650, 950] }
     ]
   },
   {
     title: 'D. Party Food Bilao',
     items: [
-      { n: 'Lumpiang Shanghai', d: 'Crispy bite-sized Filipino spring rolls.', prices: [350, 650, 950] },
-      { n: 'Chicken Wings', d: 'Flavorful chicken wings for sharing.', prices: [450, 750, 1100] },
-      { n: 'Pork BBQ', d: 'Sweet and savory grilled pork barbecue.', prices: [450, 750, 1100] },
-      { n: 'Fried Chicken', d: 'Crispy fried chicken pieces.', prices: [400, 700, 1000] },
-      { n: 'Pork Sisig', d: 'Sizzling-style chopped pork sisig.', prices: [400, 700, 1000] },
-      { n: 'Chicharon Bulaklak', d: 'Crispy pork ruffle fat for pulutan and sharing.', prices: [450, 750, 1100] },
-      { n: 'Crispy Liempo', d: 'Crispy pork belly slices.', prices: [500, 850, 1250] }
+      { n: 'Lumpiang Shanghai', d: 'Crispy bite-sized Filipino spring rolls.', prices: [350, 650, 950], i: 'tokwa' },
+      { n: 'Chicken Wings', d: 'Flavorful chicken wings for sharing.', prices: [450, 750, 1100], i: 'tokwa' },
+      { n: 'Pork BBQ', d: 'Sweet and savory grilled pork barbecue.', prices: [450, 750, 1100], i: 'tokwa' },
+      { n: 'Fried Chicken', d: 'Crispy fried chicken pieces.', prices: [400, 700, 1000], i: 'tokwa' },
+      { n: 'Pork Sisig', d: 'Sizzling-style chopped pork sisig.', prices: [400, 700, 1000], i: 'tokwa' },
+      { n: 'Chicharon Bulaklak', d: 'Crispy pork ruffle fat for pulutan and sharing.', prices: [450, 750, 1100], i: 'tokwa' },
+      { n: 'Crispy Liempo', d: 'Crispy pork belly slices.', prices: [500, 850, 1250], i: 'tokwa' }
     ]
   }
 ];
