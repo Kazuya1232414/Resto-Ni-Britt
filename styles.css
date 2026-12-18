@@ -367,7 +367,8 @@ section[id], footer[id] { scroll-margin-top: 64px; }
 @media (max-width: 800px) { .builder { grid-template-columns: 1fr; padding: 22px; } }
 
 /* Soft shimmer while food photos load */
-.card .ph:not(.food-placeholder) { background: linear-gradient(100deg, #ecece8 30%, #f8f8f6 50%, #ecece8 70%) 0 0 / 200% 100%; animation: shimmer 1.4s linear infinite; }
+.card .ph:not(:has(img)):not(:has(.flag)) { display: none; }
+.card .ph:has(> img):not(.food-placeholder) { background: linear-gradient(100deg, #ecece8 30%, #f8f8f6 50%, #ecece8 70%) 0 0 / 200% 100%; animation: shimmer 1.4s linear infinite; }
 @keyframes shimmer { to { background-position: -200% 0; } }
 
 /* Testimonials carousel */

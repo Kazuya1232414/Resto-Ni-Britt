@@ -333,7 +333,9 @@ navBtn.addEventListener('click', () => navBtn.setAttribute('aria-expanded', navL
 navList.addEventListener('click', e => { if (e.target.closest('a')) { navList.classList.remove('open'); navBtn.setAttribute('aria-expanded', false); } });
 
 /* Page-load sequence: headline rises, photo frame lands, sauce pours */
-requestAnimationFrame(() => document.body.classList.add('ready'));
+/* Wait for two painted frames so the browser always plays the intro transition, even when everything is cached. */
+void document.body.offsetWidth;
+requestAnimationFrame(() => requestAnimationFrame(() => document.body.classList.add('ready')));
 </script>
 </body>
 </html>
